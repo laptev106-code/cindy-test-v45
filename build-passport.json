@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "channel": "test45",
+  "fileCount": 34,
+  "files": {
+    "coach_core_v3/coach_core_v3.js": {
+      "bytes": 149323,
+      "sha256": "de50a2093d94bb6421c3cb1dc03dfaf72ca8c5c6d4d8a3ff906f3ae3e73b9afe"
+    },
+    "coach_core_v3/coach_integration_v3.js": {
+      "bytes": 16516,
+      "sha256": "c88747dee289d1593227b04d106e81e87261946223c078b5d37060355ff49d9f"
+    },
+    "coach_core_v3/program_pack_v3.js": {
+      "bytes": 7287,
+      "sha256": "d593de01ff0c7b1a47cc2a558d3f166b28887ccc36b1bf3cd68b7842779ff29c"
+    },
+    "icons/icon-192.png": {
+      "bytes": 13048,
+      "sha256": "0aaff8913fa3037f0e784aa22f817c7a7552e79f859671b3f83d46efbefd7c3f"
+    },
+    "icons/icon-512.png": {
+      "bytes": 37016,
+      "sha256": "e4e73640715ce4a8f52cadff88254f84ca3a65e06cf11faa001da33ddb44646f"
+    },
+    "icons/icon-maskable-512.png": {
+      "bytes": 25314,
+      "sha256": "4bcc19bb5bd32af4a39136d1b08b992aed867c8b6f54204fc92ecd1fe56e7841"
+    },
+    "icons/icon.svg": {
+      "bytes": 1163,
+      "sha256": "f4b6cc325042c5a4828cd4233854d08983e1967ea8fdde473f704100305dbf32"
+    },
+    "index.html": {
+      "bytes": 490615,
+      "sha256": "c2d5ad95fbe45331afe05954ecc6f2b943ad1dbe47a456ed0828eebabe661718"
+    },
+    "manifest.webmanifest": {
+      "bytes": 992,
+      "sha256": "064a4c26266014a148dc42c69969391ddf52b9a0ff24297730f2db4f5b476005"
+    },
+    "service-worker.js": {
+      "bytes": 4262,
+      "sha256": "8a7a11c2eaf61c33d434c4744f2a2fefefceee258f3c4a4642c89ccc637f6293"
+    },
+    "src/application/coach/coach_application_service_v3.js": {
+      "bytes": 57985,
+      "sha256": "f773c327a276d732d32e3b872d8b9fc9658c6c6f7e062df3e2cbdbefcf8f5b0d"
+    },
+    "src/application/program/program_service_v3.js": {
+      "bytes": 7589,
+      "sha256": "d026d8ebdf70cbea1923c2bb010dde25124f9b13bfafd9ed5960ccd3a661f988"
+    },
+    "src/application/variety/variety_rotation_engine.js": {
+      "bytes": 4117,
+      "sha256": "7714f4704ffe140b4b572054ea130e689bd29fa9049940ea10cafc275edd5611"
+    },
+    "src/application/workout/workout_history_service_v3.js": {
+      "bytes": 3234,
+      "sha256": "58106001d23f86cef55b7fb6a16193c9bea38682df435cc88c33a38b48557745"
+    },
+    "src/composition/bootstrap_v3.js": {
+      "bytes": 1685,
+      "sha256": "a6dfd9378a99650bb28c250c1c3d357b2ee1e0024ea31cce6d205a68bbf5a42a"
+    },
+    "src/core/cindy_core_headless.cjs": {
+      "bytes": 1729,
+      "sha256": "9fe7446426609a3a7b85998fced426b0491671a15b79379e4aee5761ab314ac0"
+    },
+    "src/domain/exercises/exercise_catalog_v3.js": {
+      "bytes": 15613,
+      "sha256": "05ec65dd8d40e8ab97dd2173d03e4fb976888b3835f414424ef5562d51ba587e"
+    },
+    "src/domain/history/history_provenance_v3.js": {
+      "bytes": 4970,
+      "sha256": "65819079561d6f2b83b168c40ae1fad3c273a8a40b3c81f610dc0b7d808a9e87"
+    },
+    "src/domain/workout/session_contract_v3.js": {
+      "bytes": 2256,
+      "sha256": "dfacf158208b5986b9c405d630c3592dca5584c58e340b2748a1dbdda9de5602"
+    },
+    "src/infrastructure/browser/feedback_v3.js": {
+      "bytes": 4085,
+      "sha256": "93bc2764eada61ccb490a00aa6ce830c2cf2c7fe46f93e4578e867ab13b5510d"
+    },
+    "src/infrastructure/storage/coach_state_migration_v3.js": {
+      "bytes": 11135,
+      "sha256": "44ad3e8176d27aabb99c71e11cf5f4cc3db875a2790a99793b8a92513e64f23f"
+    },
+    "src/infrastructure/storage/coach_state_repository_v3.js": {
+      "bytes": 2606,
+      "sha256": "5ac358c8ad86cf34be42b56f44d8ffebcbcb75450dfeee966dbdcede0f33c29f"
+    },
+    "src/infrastructure/storage/local_storage_v3.js": {
+      "bytes": 2480,
+      "sha256": "91b16a76d8da9211ac32483cb9c423c55741b50441e6b89efef9d8c8ea43f73e"
+    },
+    "src/infrastructure/storage/program_meta_repository_v3.js": {
+      "bytes": 1158,
+      "sha256": "ec2559015d3729e9b899e30dff42803d4c6bc7b82ca77c87c1743a9cec331c40"
+    },
+    "src/infrastructure/storage/repositories_v3.js": {
+      "bytes": 3063,
+      "sha256": "dca5c05a0677a4c069f7f0b9c4923a69f94b142d34ee0465655f1c3c10a077fd"
+    },
+    "src/presentation/components/cindy_orb_renderer_v34.js": {
+      "bytes": 44871,
+      "sha256": "c01752d1b389244f1cb9ee50a02fb56a6bf07acbab9b4e72f1de6c81744c3c16"
+    },
+    "src/presentation/components/leaf_components_v3.js": {
+      "bytes": 1769,
+      "sha256": "ed653977c60b50b519394d3f6d20585c8f05f69bdcb79a307a763c93727a9bd4"
+    },
+    "src/presentation/components/progress_visuals_v32.js": {
+      "bytes": 10965,
+      "sha256": "d4781ef4371decdb462cf76f22041d74e4e3dc368eb93ec71b661bae1fdebd5a"
+    },
+    "src/presentation/navigation/screen_presenter_v3.js": {
+      "bytes": 1115,
+      "sha256": "56897026a6e398e53a24ac84db1623e5e6000a4bcf3ba1450db09e8a8a5bdc11"
+    },
+    "src/presentation/navigation/screen_router_v3.js": {
+      "bytes": 1105,
+      "sha256": "083a4659478bade42249dcb0a015a4dbdab77f96263c507a11a64d49d243e6b0"
+    },
+    "src/presentation/screens/screen_hosts_v3.js": {
+      "bytes": 664,
+      "sha256": "c632cd1988558a6f94e0ce86fd9f151ade1bce4c099773a230b8a671019c69db"
+    },
+    "styles/base.css": {
+      "bytes": 325569,
+      "sha256": "5de2716b48debe6cd17e9e9d732f2cd920c44d9ee1135924ee3e645ff04f9c2a"
+    },
+    "styles/bevel.css": {
+      "bytes": 83223,
+      "sha256": "011f6a1f939a5c6ac46d395eb60893e6f36ffcd542f8573e6d3f5d728efe01f1"
+    },
+    "styles/theme.css": {
+      "bytes": 395732,
+      "sha256": "701889d7c12c0b6a282cda7e4cddd1fbb4972b8a2c5e2b5c1d091dfde77dccc9"
+    }
+  },
+  "passportHash": "de36f390868a17e5eeb6d72c19c094c5274c48dffba21a8c0aff891b9c22a563"
+}

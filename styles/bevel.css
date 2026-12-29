@@ -1,0 +1,1646 @@
+/* ==========================================================================
+   CINDY / COACH — Bevel × Apple Fitness Design System (V4.0 Layer)
+   Calm light canvas (#F4F4F6), matte dark canvas (#0B0C0E), crisp tonal
+   hierarchy without nested borders, zero neon glow, single deliberate accent.
+   Grounded in 21ar/open-ui references: Bevel (2774863327) & Fitness (2133417813).
+   ========================================================================== */
+
+:root,
+html body {
+  --bv-bg: #f4f4f6;
+  --bv-surface: #ffffff;
+  --bv-surface-elev: #ffffff;
+  --bv-well: #f0f0f3;
+  --bv-well-strong: #e7e7ec;
+  --bv-line: rgba(17, 19, 21, 0.065);
+  --bv-line-strong: rgba(17, 19, 21, 0.12);
+  --bv-ink: #111315;
+  --bv-ink-2: #555961;
+  --bv-ink-3: #686d75;
+  --bv-shadow-card: 0 1px 2px rgba(17, 19, 21, 0.03), 0 6px 20px rgba(17, 19, 21, 0.045);
+  --bv-shadow-pill: 0 1px 3px rgba(17, 19, 21, 0.09), 0 2px 6px rgba(17, 19, 21, 0.05);
+  --bv-shadow-nav: 0 8px 28px rgba(17, 19, 21, 0.08), 0 1px 3px rgba(17, 19, 21, 0.05);
+  --bv-nav-bg: rgba(255, 255, 255, 0.86);
+  --bv-nav-solid: #ffffff;
+  --bv-accent: #c9411b;
+  --bv-accent-2: #1f87c7;
+  --bv-accent-ink: #ffffff;
+  --bv-accent-soft: rgba(201, 65, 27, 0.11);
+  --bv-accent-text: #a83311;
+  --bv-danger: #d92d20;
+  --bv-danger-soft: rgba(217, 45, 32, 0.1);
+  --bv-radius-card: 24px;
+  --bv-radius-row: 16px;
+  --bv-radius-ctrl: 14px;
+  --bv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Bridge legacy CSS custom properties across all theme/dark variants */
+:root,
+html body,
+html body[data-color-theme],
+html body.dark,
+html body.dark[data-color-theme],
+html body:not([data-color-theme]),
+html body.dark:not([data-color-theme]) {
+  --paper: var(--bv-bg) !important;
+  --panel: var(--bv-surface) !important;
+  --ink: var(--bv-ink) !important;
+  --muted: var(--bv-ink-2) !important;
+  --line: var(--bv-line) !important;
+  --accent: var(--bv-accent) !important;
+  --blue: var(--bv-accent) !important;
+  --ink-accent: var(--bv-ink-2) !important;
+  --soft-blue: var(--bv-well) !important;
+  --accent-soft: var(--bv-accent-soft) !important;
+  --card-shadow: var(--bv-shadow-card) !important;
+  --nav-active-ink: var(--bv-accent) !important;
+  --nav-active-bg: var(--bv-well) !important;
+  --nav-active-border: transparent !important;
+  --cta-bg: var(--bv-accent) !important;
+  --cta-border: transparent !important;
+  --cta-ink: var(--bv-accent-ink) !important;
+  --cta-glow: transparent !important;
+  --card-cta-bg: var(--bv-accent) !important;
+  --card-cta-border: transparent !important;
+  --card-cta-ink: var(--bv-accent-ink) !important;
+  --card-cta-glow: transparent !important;
+}
+
+html body.dark {
+  --bv-bg: #0b0c0e;
+  --bv-surface: #16171a;
+  --bv-surface-elev: #1d1f23;
+  --bv-well: #222429;
+  --bv-well-strong: #2c2f36;
+  --bv-line: rgba(255, 255, 255, 0.075);
+  --bv-line-strong: rgba(255, 255, 255, 0.14);
+  --bv-ink: #f5f5f7;
+  --bv-ink-2: #a0a4ac;
+  --bv-ink-3: #8c9199;
+  --bv-shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --bv-shadow-pill: 0 1px 4px rgba(0, 0, 0, 0.45);
+  --bv-shadow-nav: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --bv-nav-bg: rgba(22, 23, 26, 0.86);
+  --bv-nav-solid: #16171a;
+  --bv-accent-soft: rgba(232, 93, 56, 0.18);
+  --bv-accent-text: #ff8c69;
+  --bv-danger: #ff6b63;
+  --bv-danger-soft: rgba(255, 107, 99, 0.14);
+}
+
+/* 12 Calm Theme Accents (preserve all 12 themes, zero rainbow page wash) */
+html body[data-color-theme="flux"], html body[data-color-theme="copper"], html body:not([data-color-theme]) {
+  --bv-accent: #c9411b; --bv-accent-2: #1c85c7; --bv-accent-text: #a83311; --bv-accent-soft: rgba(201, 65, 27, 0.11);
+  --hero-orb-bg: radial-gradient(circle at 32% 28%, #ffffff 0%, #ffe6de 24%, #f28c6f 54%, #6db3de 88%, #dcebf5 100%);
+  --hero-orb-glow: rgba(232, 93, 56, 0.16);
+}
+html body.dark[data-color-theme="flux"], html body.dark[data-color-theme="copper"], html body.dark:not([data-color-theme]) {
+  --bv-accent: #cf4620; --bv-accent-2: #3ba3df; --bv-accent-text: #ff9473; --bv-accent-soft: rgba(207, 70, 32, 0.22);
+}
+html body[data-color-theme="cobalt"] {
+  --bv-accent: #2753c8; --bv-accent-2: #df82b5; --bv-accent-text: #1e42a4; --bv-accent-soft: rgba(39, 83, 200, 0.10);
+  --hero-orb-bg: radial-gradient(circle at 32% 28%, #ffffff 0%, #f9e1ef 24%, #df94bf 54%, #5c80de 88%, #e4ebfa 100%);
+  --hero-orb-glow: rgba(39, 83, 200, 0.16);
+}
+html body.dark[data-color-theme="cobalt"] { --bv-accent: #4e7af0; --bv-accent-2: #e79bc5; --bv-accent-text: #95b2ff; --bv-accent-soft: rgba(78, 122, 240, 0.18); }
+
+html body[data-color-theme="pulse"] {
+  --bv-accent: #c93782; --bv-accent-2: #128db8; --bv-accent-text: #a52467; --bv-accent-soft: rgba(201, 55, 130, 0.10);
+  --hero-orb-bg: radial-gradient(circle at 32% 28%, #ffffff 0%, #fce2ef 24%, #de72ab 54%, #5cb7d8 88%, #e2f2f8 100%);
+  --hero-orb-glow: rgba(201, 55, 130, 0.16);
+}
+html body.dark[data-color-theme="pulse"] { --bv-accent: #df549d; --bv-accent-2: #3fb2d9; --bv-accent-text: #f395c4; --bv-accent-soft: rgba(223, 84, 157, 0.18); }
+
+html body[data-color-theme="spidey"] {
+  --bv-accent: #c42336; --bv-accent-2: #2f65d9; --bv-accent-text: #9f1a2a; --bv-accent-soft: rgba(196, 35, 54, 0.10);
+  --hero-orb-bg: radial-gradient(circle at 32% 28%, #ffffff 0%, #e4e9f5 24%, #6a8fe0 54%, #d95d6c 88%, #f3dde0 100%);
+  --hero-orb-glow: rgba(196, 35, 54, 0.16);
+}
+html body.dark[data-color-theme="spidey"] { --bv-accent: #dc4558; --bv-accent-2: #5a87eb; --bv-accent-text: #ff94a0; --bv-accent-soft: rgba(220, 69, 88, 0.18); }
+
+html body[data-color-theme="cyber"] {
+  --bv-accent: #0f9a72; --bv-accent-2: #1280b8; --bv-accent-text: #0b7556; --bv-accent-soft: rgba(15, 154, 114, 0.10);
+  --hero-orb-bg: radial-gradient(circle at 32% 28%, #ffffff 0%, #d8f8ee 24%, #52cba4 54%, #5bb2db 88%, #dff1f8 100%);
+  --hero-orb-glow: rgba(15, 154, 114, 0.16);
+}
+html body.dark[data-color-theme="cyber"] { --bv-accent: #22b88d; --bv-accent-2: #3da6db; --bv-accent-text: #6de0bc; --bv-accent-soft: rgba(34, 184, 141, 0.18); }
+
+html body[data-color-theme="miami"] {
+  --bv-accent: #d94162; --bv-accent-2: #1ba99b; --bv-accent-text: #b22846; --bv-accent-soft: rgba(217, 65, 98, 0.10);
+  --hero-orb-bg: radial-gradient(circle at 32% 28%, #ffffff 0%, #dbf8f5 24%, #64d2c6 54%, #e87a93 88%, #f8e2e7 100%);
+  --hero-orb-glow: rgba(217, 65, 98, 0.16);
+}
+html body.dark[data-color-theme="miami"] { --bv-accent: #eb5d7d; --bv-accent-2: #3bc9bc; --bv-accent-text: #ff9ab0; --bv-accent-soft: rgba(235, 93, 125, 0.18); }
+
+html body[data-color-theme="aurora"] {
+  --bv-accent: #14966e; --bv-accent-2: #4b4fa8; --bv-accent-text: #0f7253; --bv-accent-soft: rgba(20, 150, 110, 0.10);
+  --hero-orb-bg: radial-gradient(circle at 32% 28%, #ffffff 0%, #dbf8ee 24%, #60caab 54%, #7b7fd1 88%, #e4e6f7 100%);
+  --hero-orb-glow: rgba(20, 150, 110, 0.16);
+}
+html body.dark[data-color-theme="aurora"] { --bv-accent: #2dbd91; --bv-accent-2: #7579d6; --bv-accent-text: #72e0be; --bv-accent-soft: rgba(45, 189, 145, 0.18); }
+
+html body[data-color-theme="blue"] {
+  --bv-accent: #0f7cb8; --bv-accent-2: #48b3e6; --bv-accent-text: #0b6090; --bv-accent-soft: rgba(15, 124, 184, 0.10);
+  --hero-orb-bg: radial-gradient(circle at 32% 28%, #ffffff 0%, #dbf3fc 24%, #74cbf0 54%, #3c9cd1 88%, #e2f2fa 100%);
+  --hero-orb-glow: rgba(15, 124, 184, 0.16);
+}
+html body.dark[data-color-theme="blue"] { --bv-accent: #38a5e0; --bv-accent-2: #7ad0f7; --bv-accent-text: #7ccbf5; --bv-accent-soft: rgba(56, 165, 224, 0.18); }
+
+html body[data-color-theme="forest"] {
+  --bv-accent: #18835a; --bv-accent-2: #45b887; --bv-accent-text: #126646; --bv-accent-soft: rgba(24, 131, 90, 0.10);
+  --hero-orb-bg: radial-gradient(circle at 32% 28%, #ffffff 0%, #ddf6ec 24%, #6fd0a7 54%, #359a72 88%, #e1f3ec 100%);
+  --hero-orb-glow: rgba(24, 131, 90, 0.16);
+}
+html body.dark[data-color-theme="forest"] { --bv-accent: #32ad7e; --bv-accent-2: #6cd4aa; --bv-accent-text: #77dbb4; --bv-accent-soft: rgba(50, 173, 126, 0.18); }
+
+html body[data-color-theme="plum"] {
+  --bv-accent: #7a3cc9; --bv-accent-2: #ab7ee3; --bv-accent-text: #622da6; --bv-accent-soft: rgba(122, 60, 201, 0.10);
+  --hero-orb-bg: radial-gradient(circle at 32% 28%, #ffffff 0%, #f1e8fc 24%, #c19bec 54%, #9562d6 88%, #ede4fa 100%);
+  --hero-orb-glow: rgba(122, 60, 201, 0.16);
+}
+html body.dark[data-color-theme="plum"] { --bv-accent: #a06ae5; --bv-accent-2: #c9a7f5; --bv-accent-text: #c9a4f7; --bv-accent-soft: rgba(160, 106, 229, 0.18); }
+
+html body[data-color-theme="glass"] {
+  --bv-accent: #2c67d4; --bv-accent-2: #76a6ed; --bv-accent-text: #2251aa; --bv-accent-soft: rgba(44, 103, 212, 0.10);
+  --hero-orb-bg: radial-gradient(circle at 32% 28%, #ffffff 0%, #e7f0fd 24%, #9fc1f4 54%, #5e90df 88%, #e6eefb 100%);
+  --hero-orb-glow: rgba(44, 103, 212, 0.15);
+}
+html body.dark[data-color-theme="glass"] { --bv-accent: #5b8fe8; --bv-accent-2: #98bdf5; --bv-accent-text: #9ec0f7; --bv-accent-soft: rgba(91, 143, 232, 0.18); }
+
+html body[data-color-theme="lava"] {
+  --bv-accent: #d45513; --bv-accent-2: #e8a427; --bv-accent-text: #a93f0a; --bv-accent-soft: rgba(212, 85, 19, 0.10);
+  --hero-orb-bg: radial-gradient(circle at 32% 28%, #ffffff 0%, #fdf2cf 24%, #f2c361 54%, #df7a44 88%, #f8e6dc 100%);
+  --hero-orb-glow: rgba(212, 85, 19, 0.16);
+}
+html body.dark[data-color-theme="lava"] { --bv-accent: #ec7533; --bv-accent-2: #f4be51; --bv-accent-text: #ffab7b; --bv-accent-soft: rgba(236, 117, 51, 0.18); }
+
+/* ==========================================================================
+   1. Global Canvas & Browser Surfaces (Zero decorative gradients)
+   ========================================================================== */
+html,
+html:has(body[data-color-theme]),
+html:has(body.dark[data-color-theme]),
+html body,
+html body[data-color-theme],
+html body.dark[data-color-theme],
+html body:not([data-color-theme]) {
+  background: var(--bv-bg) !important;
+  color: var(--bv-ink) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", system-ui, Roboto, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--bv-accent-soft);
+  color: var(--bv-ink);
+}
+
+html body ::backdrop {
+  background: rgba(11, 12, 14, 0.36);
+}
+
+/* Scrollbar minimalism */
+html body * {
+  scrollbar-width: none;
+}
+html body *::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   2. Top Bar — Clean, Borderless, Calm Apple/Bevel Header
+   ========================================================================== */
+html body .topbar,
+html body[data-color-theme] .topbar {
+  background: color-mix(in srgb, var(--bv-bg) 90%, transparent) !important;
+  backdrop-filter: blur(18px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+html body[data-glass-blur="off"] .topbar,
+html body[data-performance-mode="sport"] .topbar {
+  background: var(--bv-bg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html body .wordmark,
+html body[data-color-theme] .wordmark {
+  color: var(--bv-ink) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+  gap: 9px !important;
+}
+
+html body .wordmark i,
+html body[data-color-theme] .wordmark i,
+html body:not([data-color-theme]) .wordmark i {
+  width: 18px !important;
+  height: 18px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 30% 26%, #ffffff 0%, color-mix(in srgb, var(--bv-accent) 42%, #ffffff) 32%, var(--bv-accent) 72%, color-mix(in srgb, var(--bv-accent-2) 78%, var(--bv-accent)) 100%) !important;
+  box-shadow: 0 2px 6px rgba(17, 19, 21, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.72) !important;
+}
+
+html body[data-color-theme] .topbar :is(#guideShortcut, #themeToggle, #settingsShortcut):not(#__bv__),
+html body.dark[data-color-theme] .topbar :is(#guideShortcut, #themeToggle, #settingsShortcut):not(#__bv__),
+html body:not([data-color-theme]) .topbar :is(#guideShortcut, #themeToggle, #settingsShortcut):not(#__bv__) {
+  background: var(--bv-surface) !important;
+  border: 1px solid var(--bv-line) !important;
+  color: var(--bv-ink) !important;
+  border-radius: 50% !important;
+  box-shadow: 0 1px 2px rgba(17, 19, 21, 0.04) !important;
+  transition: transform 120ms var(--bv-ease), background-color 180ms ease !important;
+}
+html body.dark[data-color-theme] .topbar :is(#guideShortcut, #themeToggle, #settingsShortcut):not(#__bv__),
+html body.dark:not([data-color-theme]) .topbar :is(#guideShortcut, #themeToggle, #settingsShortcut):not(#__bv__) {
+  box-shadow: none !important;
+}
+
+html body .topbar .topbar-subhead {
+  color: var(--bv-ink) !important;
+  background: var(--bv-bg) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+}
+
+/* ==========================================================================
+   3. Flat Elevated Cards & Typography Hierarchy (Kill Nested Borders)
+   ========================================================================== */
+html body .card,
+html body .setting-card,
+html body .coach-card,
+html body .workout-coach-brief,
+html body #workout .workout-workarea .workout-coach-host > .workout-coach-brief,
+html body #programs #trainingFormatZone,
+html body .repeat-card,
+html body .profile-hero,
+html body .profile-stats-card,
+html body .program-card,
+html body .template-card,
+html body .history-card,
+html body .workout-laps-trigger,
+html body[data-color-theme] :is(.card:not(.practice-card), .setting-card, .coach-card, .workout-coach-brief, .repeat-card, .profile-hero, .profile-stats-card, .program-card, .template-card, .history-card, .workout-laps-trigger, #trainingFormatZone):not(#__bv1__):not(#__bv2__),
+html body.dark[data-color-theme] :is(.card:not(.practice-card), .setting-card, .coach-card, .workout-coach-brief, .repeat-card, .profile-hero, .profile-stats-card, .program-card, .template-card, .history-card, .workout-laps-trigger, #trainingFormatZone):not(#__bv1__):not(#__bv2__),
+html body.dark[data-color-theme] #workout .workout-workarea .workout-coach-host > .workout-coach-brief:not(#__bv1__):not(#__bv2__) {
+  background: var(--bv-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--bv-line) !important;
+  border-radius: var(--bv-radius-card) !important;
+  box-shadow: var(--bv-shadow-card) !important;
+  color: var(--bv-ink) !important;
+}
+
+html body:not(.dark) :is(.card:not(.practice-card), .setting-card, .coach-card, .workout-coach-brief, .repeat-card, .profile-hero, .profile-stats-card, .workout-laps-trigger, #trainingFormatZone) {
+  border-color: transparent !important;
+}
+html body #programs #trainingFormatZone .setting-card {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+html body #programs #trainingFormatZone > .setting-card + .format-control-reveal:has(> .setting-card:not(.hidden)),
+html body #programs #trainingFormatZone > .format-control-reveal:has(> .setting-card:not(.hidden)) + .format-control-reveal:has(> .setting-card:not(.hidden)) {
+  border-top: 1px solid var(--bv-line) !important;
+}
+
+/* Remove double borders inside setting/program cards */
+html body .settings-head h1.title,
+html body .settings-head h2.title,
+html body #programsTitle,
+html body #progressTitle,
+html body #profileTitle {
+  color: var(--bv-ink) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+}
+html body .settings-head p {
+  color: var(--bv-ink-2) !important;
+  font-weight: 400 !important;
+}
+
+/* Calm subtle section headers instead of loud blue ALL-CAPS eyebrows */
+html body .eyebrow:not(#__bv1__):not(#__bv2__),
+html body :is(.setting-head .eyebrow, .coach-card .eyebrow, .coach-card > span, .workout-coach-brief > :is(.eyebrow, span.eyebrow, span), .template-card .eyebrow, .program-card .eyebrow, .result-sheet .eyebrow, #programs .pro-workout .eyebrow, #programs .coach-card > span, #workout .workout-coach-host .eyebrow, .field-kicker, .composer-label):not(#__bv1__):not(#__bv2__),
+html body[data-color-theme] :is(.eyebrow, .setting-head .eyebrow, .coach-card .eyebrow, .coach-card > span, .workout-coach-brief > :is(.eyebrow, span.eyebrow, span), .workout-coach-host .eyebrow, .field-kicker, .composer-label):not(#__bv1__):not(#__bv2__),
+html body:not([data-color-theme]) :is(.eyebrow, .setting-head .eyebrow, .coach-card .eyebrow, .coach-card > span, .workout-coach-brief > :is(.eyebrow, span.eyebrow, span), .workout-coach-host .eyebrow, .field-kicker, .composer-label):not(#__bv1__):not(#__bv2__) {
+  color: var(--bv-ink-2) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+}
+
+html body .setting-head small,
+html body .service-row-copy small,
+html body .toggle-row small,
+html body .muted,
+html body #workout .workout-coach-host p {
+  color: var(--bv-ink-2) !important;
+}
+
+html body .service-row-copy b,
+html body .toggle-row b {
+  color: var(--bv-ink) !important;
+  font-weight: 600 !important;
+}
+
+html body .idle-session-context {
+  background: var(--bv-surface) !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  box-shadow: var(--bv-shadow-card) !important;
+}
+
+/* ==========================================================================
+   4. Hero Workout Card (#practiceCard) — Calm Bevel Light / Fitness Dark
+   ========================================================================== */
+html body #workout .workout-workarea #practiceCard.practice-card,
+html body[data-color-theme] #workout .workout-workarea #practiceCard.practice-card,
+html body.dark[data-color-theme] #workout .workout-workarea #practiceCard.practice-card,
+html body:not([data-color-theme]) #workout .workout-workarea #practiceCard.practice-card {
+  background: var(--bv-surface) !important;
+  border: 1px solid var(--bv-line) !important;
+  border-radius: 28px !important;
+  box-shadow: var(--bv-shadow-card) !important;
+  color: var(--bv-ink) !important;
+  overflow: hidden !important;
+}
+html body:not(.dark) #workout .workout-workarea #practiceCard.practice-card {
+  border-color: transparent !important;
+}
+
+/* Remove dark room vignette & neon haze completely */
+html body #practiceCard .cindy-room-vignette {
+  display: none !important;
+}
+
+html body .workout-workarea .practice-card #modeLabel:not(#__bv__),
+html body[data-color-theme] #practiceCard .session-kicker:not(#__bv__),
+html body[data-color-theme] #practiceCard #modeLabel:not(#__bv__),
+html body:not([data-color-theme]) #practiceCard .session-kicker:not(#__bv__),
+html body:not([data-color-theme]) #practiceCard #modeLabel:not(#__bv__) {
+  color: var(--bv-ink-2) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  opacity: 1 !important;
+}
+html body #practiceCard .session-kicker i:not(#__bv__),
+html body[data-color-theme] #practiceCard .session-kicker i:not(#__bv__),
+html body:not([data-color-theme]) #practiceCard .session-kicker i:not(#__bv__) {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background: var(--bv-accent) !important;
+  box-shadow: none !important;
+}
+
+html body[data-color-theme] #practiceCard #timer:not(#__bv__),
+html body:not([data-color-theme]) #practiceCard #timer:not(#__bv__),
+html body #practiceCard.is-live .meter:not(#__bv__),
+html body #practiceCard.practice-card .meter:not(#__bv__) {
+  color: var(--bv-ink) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.04em !important;
+  font-variant-numeric: tabular-nums !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+html body #practiceCard .meter-caption,
+html body[data-color-theme] #practiceCard .meter-caption,
+html body #workoutRoundStatus,
+html body #workoutRoundStatus small {
+  color: var(--bv-ink-2) !important;
+}
+
+/* Exercise Totals: Clean borderless tonal wells (NO nested box borders!) */
+html body #workout #practiceCard #exerciseTotals .exercise-total,
+html body[data-color-theme] #workout #practiceCard #exerciseTotals .exercise-total,
+html body:not([data-color-theme]) #workout #practiceCard #exerciseTotals .exercise-total {
+  background: var(--bv-well) !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+html body #workout #practiceCard #exerciseTotals .exercise-total b,
+html body[data-color-theme] #workout #practiceCard #exerciseTotals .exercise-total b,
+html body:not([data-color-theme]) #workout #practiceCard #exerciseTotals .exercise-total b {
+  color: var(--bv-ink) !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+  font-variant-numeric: tabular-nums !important;
+}
+html body #workout #practiceCard #exerciseTotals .exercise-total span,
+html body[data-color-theme] #workout #practiceCard #exerciseTotals .exercise-total span,
+html body:not([data-color-theme]) #workout #practiceCard #exerciseTotals .exercise-total span {
+  color: var(--bv-ink-2) !important;
+  font-weight: 600 !important;
+}
+
+/* Pace Track: Calm clean hairline pill */
+html body #practiceCard .pace-label:not(#__bv__),
+html body[data-color-theme] #practiceCard .pace-label:not(#__bv__),
+html body[data-color-theme] #practiceCard :is(#paceLabelTitle, #paceCaption):not(#__bv__),
+html body:not([data-color-theme]) #practiceCard :is(#paceLabelTitle, #paceCaption):not(#__bv__) {
+  color: var(--bv-ink-2) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html body #practiceCard .pace-track,
+html body[data-color-theme] #practiceCard .pace-track,
+html body .pace-bar {
+  height: 6px !important;
+  border-radius: 999px !important;
+  background: var(--bv-well-strong) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body #practiceCard #timeProgress,
+html body[data-color-theme] #practiceCard #timeProgress,
+html body .pace-fill {
+  background: var(--bv-accent) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+
+/* Calm Bevel 3D Orb fallback styling (Tier 2 CSS / sport) */
+html body #cindyOrb .cindy-orb-core {
+  box-shadow:
+    inset -4px -5px 10px rgba(17, 19, 21, 0.14),
+    inset 3px 4px 8px rgba(255, 255, 255, 0.85),
+    0 6px 16px rgba(17, 19, 21, 0.12) !important;
+  opacity: 1 !important;
+}
+html body.dark #cindyOrb .cindy-orb-core {
+  box-shadow:
+    inset -5px -6px 12px rgba(0, 0, 0, 0.45),
+    inset 3px 4px 8px rgba(255, 255, 255, 0.42),
+    0 6px 18px rgba(0, 0, 0, 0.42) !important;
+}
+html body #cindyOrb .cindy-orb-wave {
+  border-width: 1.5px !important;
+  border-color: color-mix(in srgb, var(--bv-accent) 42%, transparent) !important;
+  background: none !important;
+}
+html body #cindyOrb.cindy-orb:focus-visible {
+  outline: 2px solid var(--bv-ink) !important;
+  outline-offset: 4px !important;
+}
+
+/* ==========================================================================
+   5. Buttons & Action Deck — Flat Tactile Precision (No Fake 3D Lip / Glow)
+   ========================================================================== */
+html body[data-color-theme]:is(.dark, :not(.dark)) #workout .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) #primaryAction:is(.primary, .lap-pad, .add-round-action, .is-paused):not(#__bv1__):not(#__bv2__),
+html body:is(.dark, :not(.dark)):not([data-color-theme]) #workout .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) #primaryAction:is(.primary, .lap-pad, .add-round-action, .is-paused):not(#__bv1__):not(#__bv2__),
+html body[data-color-theme] :is(.control.primary, #startPlanWorkout, #newWorkout):not(#__bv1__):not(#__bv2__),
+html body .control.primary:not(#__bv1__):not(#__bv2__) {
+  background: var(--bv-accent) !important;
+  background-image: none !important;
+  color: var(--bv-accent-ink) !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--bv-accent) 20%, transparent), 0 1px 2px rgba(17, 19, 21, 0.08) !important;
+  text-shadow: none !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  transition: transform 110ms var(--bv-ease), box-shadow 110ms var(--bv-ease), opacity 140ms ease, background-color 180ms ease !important;
+}
+html body[data-color-theme]:is(.dark, :not(.dark)) #workout .workout-workarea .action-deck.is-session-active:is(.is-paused, :not(.is-paused)) #primaryAction:is(.primary, .lap-pad, .add-round-action, .is-paused):not(#__bv1__):not(#__bv2__),
+html body:is(.dark, :not(.dark)):not([data-color-theme]) #workout .workout-workarea .action-deck.is-session-active:is(.is-paused, :not(.is-paused)) #primaryAction:is(.primary, .lap-pad, .add-round-action, .is-paused):not(#__bv1__):not(#__bv2__) {
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--bv-accent) 28%, transparent), 0 1px 3px rgba(17, 19, 21, 0.12) !important;
+}
+html body[data-color-theme]:is(.dark, :not(.dark)) #workout .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) #primaryAction:is(.primary, .lap-pad, .add-round-action, .is-paused):is(:active, .is-physical-press):not(#__bv1__):not(#__bv2__),
+html body:is(.dark, :not(.dark)):not([data-color-theme]) #workout .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) #primaryAction:is(.primary, .lap-pad, .add-round-action, .is-paused):is(:active, .is-physical-press):not(#__bv1__):not(#__bv2__) {
+  box-shadow: 0 1px 2px rgba(17, 19, 21, 0.14) !important;
+}
+html body[data-color-theme]:is(.dark, :not(.dark)) #workout .workout-workarea .action-deck #primaryAction :is(.primary-label, .primary-round-copy__title, .primary-round-copy__number, .primary-idle-meta, .primary-round-copy__meta, .lap-count, .lap-text, .lap-detail):not(#__bv1__):not(#__bv2__) {
+  color: var(--bv-accent-ink) !important;
+  text-shadow: none !important;
+}
+html body #workout .workout-workarea .action-deck #primaryAction :is(.primary-idle-meta, .primary-round-copy__meta):not(#__bv__) {
+  opacity: 0.88 !important;
+  font-weight: 500 !important;
+}
+html body #primaryAction::before,
+html body #primaryAction::after,
+html body .control.primary::before,
+html body .control.primary::after {
+  display: none !important;
+  box-shadow: none !important;
+}
+
+/* Secondary / Coach / Utility Buttons — Quiet Tonal Fill, ZERO Heavy Border */
+html body[data-color-theme] :is(.control.secondary, #workout #workoutCoachHost button):not(#__bv__),
+html body:not([data-color-theme]) :is(.control.secondary, #workout #workoutCoachHost button):not(#__bv__) {
+  background: var(--bv-well) !important;
+  background-image: none !important;
+  color: var(--bv-ink) !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+  transition: transform 110ms var(--bv-ease), background-color 160ms ease !important;
+}
+html body[data-color-theme] #workout #workoutCoachHost :is(button.primary, button[data-coach-apply], .coach-action-primary):not(#__bv__) {
+  background: var(--bv-ink) !important;
+  color: var(--bv-surface) !important;
+}
+html body[data-color-theme]:is(.dark, :not(.dark)) #workout .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) :is(#roundButton, #voiceAction):not(#__bv1__):not(#__bv2__),
+html body:is(.dark, :not(.dark)):not([data-color-theme]) #workout .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) :is(#roundButton, #voiceAction):not(#__bv1__):not(#__bv2__) {
+  background: var(--bv-surface) !important;
+  background-image: none !important;
+  color: var(--bv-ink) !important;
+  border: 1px solid var(--bv-line) !important;
+  border-bottom-color: var(--bv-line) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--bv-shadow-card) !important;
+  text-shadow: none !important;
+  font-weight: 600 !important;
+}
+html body:not(.dark)[data-color-theme] #workout .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) :is(#roundButton, #voiceAction):not(#__bv1__):not(#__bv2__) {
+  border-color: transparent !important;
+}
+html body[data-color-theme] #workout .workout-workarea .action-deck #voiceAction.is-listening:not(#__bv1__):not(#__bv2__) {
+  background: var(--bv-accent-soft) !important;
+  color: var(--bv-accent-text) !important;
+  border-color: transparent !important;
+}
+html body[data-color-theme]:is(.dark, :not(.dark)) #workout .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) #stopAction:not(#__bv1__):not(#__bv2__),
+html body:is(.dark, :not(.dark)):not([data-color-theme]) #workout .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) #stopAction:not(#__bv1__):not(#__bv2__),
+html body .control.stop:not(#__bv1__):not(#__bv2__) {
+  background: var(--bv-danger-soft) !important;
+  background-image: none !important;
+  color: var(--bv-danger) !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  font-weight: 600 !important;
+}
+
+/* Tactile press across controls */
+html body :is(.control, .choice, .top-icon, .stepper-button, .service-row):active {
+  transform: scale(0.97) !important;
+}
+
+/* ==========================================================================
+   6. iOS / Bevel Tonal Segmented Controls (Plan, Progress, Profile)
+   ========================================================================== */
+html body[data-color-theme] :is(.segmented, #progress .period-controls, #profile #fontScaleChoices, #profile #performanceChoices, #profile #languageChoices):not(#profileSettingsCategories):not(#__bv__),
+html body:not([data-color-theme]) :is(.segmented, #progress .period-controls, #profile #fontScaleChoices, #profile #performanceChoices, #profile #languageChoices):not(#profileSettingsCategories):not(#__bv__) {
+  background: var(--bv-well) !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  padding: 4px !important;
+  gap: 4px !important;
+  box-shadow: none !important;
+}
+
+html body[data-color-theme] :is(.segmented .choice, #programs #trainingFormatSetting .segmented.three .choice, #progress .period-controls .choice, #progressAnalytics .choice, #profile #fontScaleChoices .choice, #profile #performanceChoices .choice, #profile #languageChoices .choice, #lightTheme, #darkTheme):not(.settings-accordion-item > .choice):not(#__bv__),
+html body:not([data-color-theme]) :is(.segmented .choice, #programs #trainingFormatSetting .segmented.three .choice, #progress .period-controls .choice, #progressAnalytics .choice, #profile #fontScaleChoices .choice, #profile #performanceChoices .choice, #profile #languageChoices .choice, #lightTheme, #darkTheme):not(.settings-accordion-item > .choice):not(#__bv__) {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  color: var(--bv-ink-2) !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+}
+
+html body[data-color-theme] :is(.choice.selected, .segmented .choice.selected, #programs #trainingFormatSetting .segmented.three .choice.selected, #progress .period-controls .choice.selected, #progressAnalytics .choice.selected, #profile #fontScaleChoices .choice.selected, #profile #performanceChoices .choice.selected, #profile #languageChoices .choice.selected, #lightTheme.selected, #darkTheme.selected):not(.settings-accordion-item > .choice):not(#colorThemeChoices .choice):not(#__bv__),
+html body:not([data-color-theme]) :is(.choice.selected, .segmented .choice.selected, #programs #trainingFormatSetting .segmented.three .choice.selected, #progress .period-controls .choice.selected, #progressAnalytics .choice.selected, #profile #fontScaleChoices .choice.selected, #profile #performanceChoices .choice.selected, #profile #languageChoices .choice.selected, #lightTheme.selected, #darkTheme.selected):not(.settings-accordion-item > .choice):not(#colorThemeChoices .choice):not(#__bv__),
+html body.dark[data-color-theme] :is(.choice.selected, .segmented .choice.selected, #progressAnalytics .choice.selected, #lightTheme.selected, #darkTheme.selected):not(.settings-accordion-item > .choice):not(#colorThemeChoices .choice):not(#__bv__) {
+  background: var(--bv-surface-elev) !important;
+  background-image: none !important;
+  border: 0 !important;
+  color: var(--bv-ink) !important;
+  box-shadow: var(--bv-shadow-pill) !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+/* ==========================================================================
+   7. Plan Builder — Clean Tonal Rows (Eliminate 4-Layer Nested Borders)
+   ========================================================================== */
+html body #programs .setting-stepper {
+  background: var(--bv-well) !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  padding: 6px !important;
+}
+html body[data-color-theme] #programs .stepper-button:not(#__bv1__):not(#__bv2__),
+html body #programs .stepper-button:not(#__bv1__):not(#__bv2__),
+html body .setting-stepper .stepper-button:not(#__bv1__):not(#__bv2__) {
+  background: var(--bv-surface) !important;
+  background-image: none !important;
+  color: var(--bv-ink) !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: var(--bv-shadow-pill) !important;
+}
+html body #programs .stepper-value {
+  color: var(--bv-ink) !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html body #programs #workoutBuilder .composition-row:not(#__bv__) {
+  background: var(--bv-well) !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+html body #programs #workoutBuilder .composition-row :is(.composition-slot, .composition-reorder, .composition-move):not(#__bv__) {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--bv-ink) !important;
+}
+html body #programs #workoutBuilder .composition-row .composition-slot i:not(#__bv__) {
+  color: var(--bv-ink-3) !important;
+}
+html body #programs #workoutBuilder .composition-row .composition-count-badge:not(#__bv__),
+html body[data-color-theme] #programs .composition-count-badge:not(#__bv__) {
+  background: var(--bv-surface) !important;
+  color: var(--bv-ink-2) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+html body #programs .composition-row .composition-reorder {
+  border-left: 1px solid var(--bv-line) !important;
+}
+html body #programs .composition-row .composition-move + .composition-move {
+  border-top: 1px solid var(--bv-line) !important;
+}
+html body #programs .pro-save {
+  background: var(--bv-well) !important;
+  color: var(--bv-ink) !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+html body #programs .equipment-chip,
+html body #programs .exercise-chip {
+  background: var(--bv-well) !important;
+  color: var(--bv-ink) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body #programs .equipment-chip.selected,
+html body #programs .exercise-chip.selected {
+  background: var(--bv-ink) !important;
+  color: var(--bv-surface) !important;
+}
+
+/* ==========================================================================
+   8. Progress — Calm Whitespace Metric Grid & Clean 28-Day Calendar
+   ========================================================================== */
+html body #progress .metric,
+html body #progress .stat-tile,
+html body #progress .activity-stat,
+html body #progress .analytics-grid > * {
+  background: var(--bv-well) !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+html body #progress .activity-info-btn {
+  background: var(--bv-well) !important;
+  color: var(--bv-ink-2) !important;
+  border: 0 !important;
+}
+html body #progress .heatmap-cell,
+html body #progress .activity-day {
+  background: var(--bv-well) !important;
+  border-color: transparent !important;
+  border-radius: 6px !important;
+}
+html body #progress .heatmap-cell.is-today,
+html body #progress .activity-day.is-today {
+  border: 1.5px solid var(--bv-accent) !important;
+}
+html body #progress .heatmap-cell.is-active,
+html body #progress .activity-day.is-active,
+html body #progress .activity-day[data-level="1"],
+html body #progress .activity-day[data-level="2"],
+html body #progress .activity-day[data-level="3"] {
+  background: var(--bv-accent) !important;
+}
+html body #progress .achievements-toggle,
+html body #progress .achievement-card {
+  background: var(--bv-surface) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body #progress .achievement-card {
+  background: var(--bv-well) !important;
+}
+html body #progress .achievement-bar,
+html body #progress .progress-track {
+  background: var(--bv-well-strong) !important;
+}
+html body #progress .achievement-bar > i,
+html body #progress .progress-track > i {
+  background: var(--bv-accent) !important;
+}
+
+/* ==========================================================================
+   9. Profile & Settings — Kill Glossy Gradient Category Buttons
+   ========================================================================== */
+html body #profile #profileSettingsCategories {
+  background: transparent !important;
+  padding: 0 !important;
+  display: grid !important;
+  gap: 8px !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-item > .choice,
+html body[data-color-theme] #profile #profileSettingsCategories .settings-accordion-item > .choice,
+html body.dark[data-color-theme] #profile #profileSettingsCategories .settings-accordion-item > .choice {
+  background: var(--bv-surface) !important;
+  border: 1px solid var(--bv-line) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--bv-shadow-card) !important;
+  color: var(--bv-ink) !important;
+  text-shadow: none !important;
+}
+html body:not(.dark) #profile #profileSettingsCategories .settings-accordion-item > .choice {
+  border-color: transparent !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-item > .choice b,
+html body #profile #profileSettingsCategories .settings-accordion-item > .choice .settings-choice-copy b {
+  color: var(--bv-ink) !important;
+  font-weight: 600 !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-item > .choice small,
+html body #profile #profileSettingsCategories .settings-accordion-item > .choice .settings-choice-copy small {
+  color: var(--bv-ink-2) !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-item > .choice[aria-expanded="true"],
+html body[data-color-theme] #profile #profileSettingsCategories .settings-accordion-item > .choice[aria-expanded="true"],
+html body[data-color-theme] #profile #profileSettingsCategories .settings-accordion-item > .choice.selected,
+html body.dark[data-color-theme] #profile #profileSettingsCategories .settings-accordion-item > .choice[aria-expanded="true"],
+html body.dark[data-color-theme] #profile #profileSettingsCategories .settings-accordion-item > .choice.selected {
+  background: var(--bv-well-strong) !important;
+  color: var(--bv-ink) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-item > .choice[aria-expanded="true"] b,
+html body #profile #profileSettingsCategories .settings-accordion-item > .choice[aria-expanded="true"] small,
+html body #profile #profileSettingsCategories .settings-accordion-item > .choice[aria-expanded="true"] .settings-chevron {
+  color: var(--bv-ink) !important;
+}
+html body:not(.dark) #profile #profileSettingsCategories .settings-accordion-item > .choice[aria-expanded="true"] .settings-chevron {
+  color: #111111 !important;
+}
+/* Inline Profile Accordion: expands smoothly directly beneath the clicked tab */
+html body #profile #profileSettingsCategories.settings-accordion {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body #profile .settings-accordion-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-radius: 18px;
+  background: var(--bv-surface);
+  box-shadow: var(--bv-shadow-card);
+  border: 1px solid var(--bv-line);
+  transition: border-color 180ms var(--bv-ease), background-color 180ms var(--bv-ease);
+}
+html body:not(.dark) #profile .settings-accordion-item {
+  border-color: transparent;
+}
+html body #profile .settings-accordion-item.is-expanded {
+  border-color: var(--bv-line-strong);
+  background: var(--bv-surface);
+}
+html body #profile #profileSettingsCategories .settings-accordion-item > .choice,
+html body[data-color-theme] #profile #profileSettingsCategories .settings-accordion-item > .choice,
+html body.dark[data-color-theme] #profile #profileSettingsCategories .settings-accordion-item > .choice {
+  margin: 0 !important;
+  width: 100% !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  transform: none !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-item.is-expanded > .choice,
+html body[data-color-theme] #profile #profileSettingsCategories .settings-accordion-item.is-expanded > .choice,
+html body.dark[data-color-theme] #profile #profileSettingsCategories .settings-accordion-item.is-expanded > .choice {
+  background: var(--bv-well) !important;
+  border-radius: 17px 17px 0 0 !important;
+  box-shadow: none !important;
+}
+html body #profile .settings-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  overflow: hidden;
+  transition: grid-template-rows 240ms var(--bv-ease), opacity 180ms ease-out;
+}
+html body #profile .settings-accordion-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+html body #profile .settings-accordion-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+html body #profile .settings-accordion-inner > section.profile-subsection {
+  margin: 0 !important;
+  padding: 12px 10px 12px !important;
+  animation: none !important;
+}
+html body #profile .settings-accordion-inner > section.profile-subsection.is-closing {
+  display: block !important;
+  animation: none !important;
+  pointer-events: none !important;
+}
+html body #profile .settings-accordion-inner > section.profile-subsection > .settings-head {
+  display: none !important;
+}
+html body #profile .settings-accordion-inner .card.setting-card {
+  margin: 0 0 8px !important;
+  background: var(--bv-well) !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+}
+html body #profile .settings-accordion-inner .card.setting-card:last-child {
+  margin-bottom: 0 !important;
+}
+/* === INLINE_ACCORDION_POLISH_V4 === */
+html body #profile #profileSettingsCategories .settings-accordion-item > .choice,
+html body[data-color-theme] #profile #profileSettingsCategories .settings-accordion-item > .choice,
+html body.dark[data-color-theme] #profile #profileSettingsCategories .settings-accordion-item > .choice {
+  order: 0 !important;
+  margin-bottom: 0 !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-inner > section.profile-subsection:not(#__bv__) {
+  padding: 6px 16px 14px !important;
+  background: var(--bv-surface) !important;
+  border-radius: 0 0 17px 17px !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-inner > section.profile-subsection .card.setting-card:not(#__none__):not(#__bv__),
+html body[data-color-theme] #profile #profileSettingsCategories .settings-accordion-inner > section.profile-subsection .card.setting-card:not(#__none__):not(#__bv__),
+html body.dark[data-color-theme] #profile #profileSettingsCategories .settings-accordion-inner > section.profile-subsection .card.setting-card:not(#__none__):not(#__bv__) {
+  margin: 0 !important;
+  padding: 14px 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--bv-line) !important;
+  border-radius: 0 !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-inner > section.profile-subsection .card.setting-card:first-of-type:not(#__none__):not(#__bv__) {
+  padding-top: 10px !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-inner > section.profile-subsection .card.setting-card:last-child:not(#__none__):not(#__bv__) {
+  border-bottom: 0 !important;
+  padding-bottom: 4px !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-item .segmented.three,
+html body #profile #profileSettingsCategories .settings-accordion-item #fontScaleChoices,
+html body #profile #profileSettingsCategories .settings-accordion-item #performanceChoices,
+html body #profile #profileSettingsCategories .settings-accordion-item #prestartChoices {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-item #fontScaleChoices .choice,
+html body #profile #profileSettingsCategories .settings-accordion-item #performanceChoices .choice,
+html body #profile #profileSettingsCategories .settings-accordion-item #prestartChoices .choice {
+  min-width: 0 !important;
+  min-height: 40px !important;
+  padding: 0 4px !important;
+  font-size: 10.5px !important;
+  letter-spacing: -0.01em !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-item #colorThemeChoices.theme-palette .choice {
+  width: auto !important;
+  min-width: 78px !important;
+  max-width: 96px !important;
+  min-height: 66px !important;
+  padding: 7px 6px 8px !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  border-radius: 14px !important;
+  background: var(--bv-well) !important;
+  box-shadow: none !important;
+  border: 1.5px solid transparent !important;
+  color: var(--bv-ink) !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-item #colorThemeChoices.theme-palette .choice.selected {
+  background: var(--bv-surface-elev) !important;
+  border-color: var(--bv-ink) !important;
+  box-shadow: var(--bv-shadow-pill) !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-item .segmented .choice.selected:not(#colorThemeChoices .choice),
+html body[data-color-theme] #profile #profileSettingsCategories .settings-accordion-item .segmented .choice.selected:not(#colorThemeChoices .choice),
+html body.dark[data-color-theme] #profile #profileSettingsCategories .settings-accordion-item .segmented .choice.selected:not(#colorThemeChoices .choice),
+html body:not([data-color-theme]) #profile #profileSettingsCategories .settings-accordion-item .segmented .choice.selected:not(#colorThemeChoices .choice) {
+  background: var(--bv-surface-elev) !important;
+  background-image: none !important;
+  color: var(--bv-ink) !important;
+  border: 0 !important;
+  box-shadow: var(--bv-shadow-pill) !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-item.is-expanded > button.choice[aria-expanded="true"]:not(#__none__):not(#__bv__),
+html body[data-color-theme] #profile #profileSettingsCategories .settings-accordion-item.is-expanded > button.choice[aria-expanded="true"]:not(#__none__):not(#__bv__),
+html body.dark[data-color-theme] #profile #profileSettingsCategories .settings-accordion-item.is-expanded > button.choice[aria-expanded="true"]:not(#__none__):not(#__bv__),
+html body:not([data-color-theme]) #profile #profileSettingsCategories .settings-accordion-item.is-expanded > button.choice[aria-expanded="true"]:not(#__none__):not(#__bv__),
+html body.dark:not([data-color-theme]) #profile #profileSettingsCategories .settings-accordion-item.is-expanded > button.choice[aria-expanded="true"]:not(#__none__):not(#__bv__) {
+  background: var(--bv-well) !important;
+  background-color: var(--bv-well) !important;
+  background-image: none !important;
+  color: var(--bv-ink) !important;
+  border: 0 !important;
+  border-radius: 17px 17px 0 0 !important;
+  box-shadow: none !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-item.is-expanded > .choice b,
+html body #profile #profileSettingsCategories .settings-accordion-item.is-expanded > .choice small,
+html body #profile #profileSettingsCategories .settings-accordion-item.is-expanded > .choice .settings-chevron {
+  color: var(--bv-ink) !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-item > .choice:not(.selected) {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+html body #profile #profileSettingsDetails:empty {
+  display: none !important;
+  margin: 0 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #profile .settings-accordion-panel,
+  html body #profile .settings-accordion-item {
+    transition: none !important;
+  }
+}
+html body:not(.dark) #profile #profileSettingsCategories .settings-accordion-item > .choice[aria-expanded="true"] .settings-chevron {
+  color: #111111 !important;
+}
+html body #profile .settings-chevron {
+  background: var(--bv-well) !important;
+  color: var(--bv-ink-2) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 12 Theme Mini-Cards: Clean, Calm, Borderless Selection */
+html body[data-color-theme] #profile #colorThemeChoices.theme-palette .choice:not(#__bv1__):not(#__bv2__),
+html body[data-color-theme] #colorThemeChoices.theme-palette .choice:not(#__bv1__):not(#__bv2__),
+html body #colorThemeChoices.theme-palette .choice:not(#__bv1__):not(#__bv2__) {
+  background: var(--bv-well) !important;
+  background-image: none !important;
+  border: 2px solid transparent !important;
+  border-radius: 14px !important;
+  color: var(--bv-ink-2) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html body[data-color-theme] #profile #colorThemeChoices.theme-palette .choice.selected:not(#__bv1__):not(#__bv2__),
+html body:not([data-color-theme]) #profile #colorThemeChoices.theme-palette .choice.selected:not(#__bv1__):not(#__bv2__),
+html body[data-color-theme] #colorThemeChoices.theme-palette .choice.selected:not(#__bv1__):not(#__bv2__),
+html body #colorThemeChoices.theme-palette .choice.selected:not(#__bv1__):not(#__bv2__) {
+  background: var(--bv-surface) !important;
+  background-image: none !important;
+  border: 2px solid var(--bv-ink) !important;
+  color: var(--bv-ink) !important;
+  box-shadow: var(--bv-shadow-pill) !important;
+  text-shadow: none !important;
+}
+
+/* True Apple / Bevel Toggle Switch (pure white thumb on ::after & ::before, calm track) */
+html body[data-color-theme] .switch .slider:not(#__bv1__):not(#__bv2__),
+html body .switch .slider:not(#__bv1__):not(#__bv2__) {
+  background: var(--bv-well-strong) !important;
+  border: 0 !important;
+  box-shadow: inset 0 1px 2px rgba(17, 19, 21, 0.08) !important;
+}
+html body[data-color-theme]:not([data-color-theme="glass"]) .switch input:checked + .slider:not(#__bv1__):not(#__bv2__),
+html body[data-color-theme] .switch input:checked + .slider:not(#__bv1__):not(#__bv2__),
+html body .switch input:checked + .slider:not(#__bv1__):not(#__bv2__) {
+  background: var(--bv-accent) !important;
+  box-shadow: none !important;
+}
+html body[data-color-theme]:not([data-color-theme="glass"]) .switch .slider::after,
+html body[data-color-theme]:not([data-color-theme="glass"]) .switch input:checked + .slider::after,
+html body[data-color-theme] .switch .slider::after,
+html body[data-color-theme] .switch input:checked + .slider::after,
+html body .switch .slider::after,
+html body .switch input:checked + .slider::after,
+html body[data-color-theme] .switch .slider::before,
+html body[data-color-theme] .switch input:checked + .slider::before,
+html body .switch .slider::before,
+html body .switch input:checked + .slider::before {
+  background: #ffffff !important;
+  border: 0 !important;
+  box-shadow: 0 1px 3px rgba(17, 19, 21, 0.24) !important;
+}
+
+/* Service rows inside Help / Data / About */
+html body .service-row {
+  background: var(--bv-well) !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  color: var(--bv-ink) !important;
+}
+
+/* ==========================================================================
+   10. Bottom Navigation Bar — Calm Translucent Pill Dock (Zero Blue Ring)
+   ========================================================================== */
+html body .nav .nav-inner,
+html body[data-color-theme] .nav .nav-inner,
+html body.dark[data-color-theme] .nav .nav-inner {
+  background: var(--bv-nav-bg) !important;
+  backdrop-filter: blur(22px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+  border: 1px solid var(--bv-line) !important;
+  border-radius: 999px !important;
+  box-shadow: var(--bv-shadow-nav) !important;
+}
+html body[data-glass-blur="off"] .nav .nav-inner,
+html body[data-performance-mode="sport"] .nav .nav-inner {
+  background: var(--bv-nav-solid) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html body .nav .nav-inner .nav-pill-indicator:not(#__bv1__):not(#__bv2__),
+html body[data-color-theme]:not(.dark) .nav .nav-inner .nav-pill-indicator:not(#__bv1__):not(#__bv2__),
+html body:not([data-color-theme]):not(.dark) .nav .nav-inner .nav-pill-indicator:not(#__bv1__):not(#__bv2__),
+html body.dark[data-color-theme] .nav .nav-inner .nav-pill-indicator:not(#__bv1__):not(#__bv2__),
+html body.dark:not([data-color-theme]) .nav .nav-inner .nav-pill-indicator:not(#__bv1__):not(#__bv2__) {
+  background: var(--bv-well) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+html body .nav .nav-inner button,
+html body[data-color-theme] .nav .nav-inner button,
+html body.dark[data-color-theme] .nav .nav-inner button {
+  color: var(--bv-ink-2) !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-weight: 500 !important;
+}
+html body[data-color-theme] .nav .nav-inner button.active:not(#__bv1__):not(#__bv2__),
+html body.dark[data-color-theme] .nav .nav-inner button.active:not(#__bv1__):not(#__bv2__),
+html body:not(.dark)[data-color-theme] .nav .nav-inner button.active:not(#__bv1__):not(#__bv2__),
+html body:not([data-color-theme]) .nav .nav-inner button.active:not(#__bv1__):not(#__bv2__),
+html body.dark:not([data-color-theme]) .nav .nav-inner button.active:not(#__bv1__):not(#__bv2__) {
+  color: var(--bv-ink) !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+}
+html body[data-color-theme] .nav .nav-inner button.active svg,
+html body .nav .nav-inner button.active svg {
+  stroke: var(--bv-accent) !important;
+  color: var(--bv-accent) !important;
+}
+
+/* ==========================================================================
+   11. Modals, Sheets & Toast — Calm Elevated Surfaces
+   ========================================================================== */
+html body .modal .result-sheet,
+html body .modal .action-sheet,
+html body .modal .feedback-sheet {
+  background: var(--bv-surface) !important;
+  border: 0 !important;
+  box-shadow: 0 18px 54px rgba(17, 19, 21, 0.22) !important;
+  color: var(--bv-ink) !important;
+}
+html body .toast,
+html body #toast.toast {
+  background: #17191c !important;
+  color: #f5f5f7 !important;
+  border: 0 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.20) !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+html body.dark .toast,
+html body.dark #toast.toast {
+  background: #f5f5f7 !important;
+  color: #111315 !important;
+}
+
+/* Hover strictly on devices with fine pointer */
+@media (hover: hover) and (pointer: fine) {
+  html body .top-icon:hover,
+  html body .service-row:hover {
+    background: var(--bv-well-strong) !important;
+  }
+}
+
+/* Focus rings themed from palette */
+html body :is(button, input, select, textarea, a):focus-visible {
+  outline: 2px solid var(--bv-accent) !important;
+  outline-offset: 2px;
+}
+
+/* Keyboard accessibility for journal Edit/Delete actions without swipe */
+html body .history-swipe:focus-within .history-shell {
+  transform: translateX(-164px);
+}
+@media (max-width: 370px) {
+  html body .history-swipe:focus-within .history-shell {
+    transform: translateX(-152px);
+  }
+}
+
+/* Landscape short screens (e.g. 844x390 with huge font scale) keep primary action visible above fixed nav */
+@media (max-height: 440px) and (orientation: landscape) {
+  html body .topbar,
+  html body[data-color-theme] .topbar {
+    min-height: 36px !important;
+    padding-block: 4px !important;
+  }
+  html body #workout.active .workout-workarea,
+  html body[data-color-theme] #workout.active .workout-workarea {
+    padding-bottom: 66px !important;
+    padding-top: 4px !important;
+  }
+  html body #workout.active .workout-cockpit-sticky,
+  html body[data-color-theme] #workout.active .workout-cockpit-sticky {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 210px !important;
+    gap: 12px !important;
+    align-items: stretch !important;
+  }
+  html body #workout.active #practiceCard,
+  html body[data-color-theme] #workout.active #practiceCard {
+    padding: 10px 16px !important;
+    margin-bottom: 0 !important;
+  }
+  html body #workout.active #practiceCard #timer,
+  html body[data-color-theme] #workout.active #practiceCard #timer {
+    font-size: 32px !important;
+    line-height: 1.04 !important;
+  }
+  html body #workout.active #practiceCard .cindy-orb,
+  html body[data-color-theme] #workout.active #practiceCard .cindy-orb {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  html body #workout.active #practiceCard #exerciseTotals,
+  html body[data-color-theme] #workout.active #practiceCard #exerciseTotals {
+    margin-top: 8px !important;
+    gap: 6px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  html body #workout.active #practiceCard #exerciseTotals .exercise-total,
+  html body[data-color-theme] #workout.active #practiceCard #exerciseTotals .exercise-total,
+  html body:not([data-color-theme]) #workout.active #practiceCard #exerciseTotals .exercise-total {
+    height: auto !important;
+    min-height: 32px !important;
+    max-height: none !important;
+    padding: 5px 8px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    overflow: hidden !important;
+    text-align: center !important;
+  }
+  html body #workout.active #practiceCard #exerciseTotals .exercise-total b,
+  html body[data-color-theme] #workout.active #practiceCard #exerciseTotals .exercise-total b {
+    font-size: 14px !important;
+    line-height: 1 !important;
+    width: auto !important;
+    margin: 0 !important;
+    position: static !important;
+    flex: 0 0 auto !important;
+  }
+  html body #workout.active #practiceCard #exerciseTotals .exercise-total span,
+  html body[data-color-theme] #workout.active #practiceCard #exerciseTotals .exercise-total span {
+    font-size: 10px !important;
+    line-height: 1 !important;
+    width: auto !important;
+    margin: 0 !important;
+    position: static !important;
+    display: inline !important;
+    flex: 0 1 auto !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  html body #workout.active #practiceCard .pace-wrap,
+  html body[data-color-theme] #workout.active #practiceCard .pace-wrap {
+    margin-top: 8px !important;
+  }
+  html body #workout.active .workout-workarea .action-deck,
+  html body[data-color-theme] #workout.active .workout-workarea .action-deck {
+    position: relative !important;
+    bottom: auto !important;
+    margin-top: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  html body[data-color-theme]:is(.dark, :not(.dark)) #workout.active .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) #primaryAction:is(.primary, .lap-pad, .add-round-action, .is-paused):not(#__bv1__):not(#__bv2__),
+  html body:is(.dark, :not(.dark)):not([data-color-theme]) #workout.active .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) #primaryAction:is(.primary, .lap-pad, .add-round-action, .is-paused):not(#__bv1__):not(#__bv2__) {
+    min-height: 72px !important;
+    height: auto !important;
+    max-height: none !important;
+    font-size: 15px !important;
+    padding: 12px 10px !important;
+  }
+  html body .nav,
+  html body[data-color-theme] .nav {
+    padding-bottom: max(4px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html body .nav .nav-inner,
+  html body[data-color-theme] .nav .nav-inner {
+    min-height: 44px !important;
+  }
+}
+
+/* ==========================================================================
+   12. V4.5 Hybrid Layer — Calm Bevel Outer Chrome + Deep Colored 3D Chamber
+   Combines V3's signature recessed colored cockpit & living jewel orb with
+   V4's clean borderless cards, frosted bottom nav, and R2 reliability.
+   ========================================================================== */
+html body[data-cindy-edition="v45"],
+html body[data-cindy-edition="v45"][data-color-theme="flux"],
+html body[data-cindy-edition="v45"][data-color-theme="copper"],
+html body[data-cindy-edition="v45"]:not([data-color-theme]) {
+  --bv-hero-chamber-bg: radial-gradient(96% 88% at 86% 18%, rgba(44, 154, 212, 0.34) 0%, rgba(16, 48, 76, 0.42) 34%, rgba(7, 20, 34, 0) 70%), linear-gradient(148deg, #0c2238 0%, #071525 54%, #040d18 100%);
+  --bv-hero-chamber-glow: rgba(232, 102, 62, 0.24);
+  --bv-hero-chamber-glow2: rgba(44, 154, 212, 0.28);
+  --bv-hero-drop: rgba(11, 34, 56, 0.36);
+  --bv-hero-rim: rgba(135, 206, 250, 0.16);
+  --bv-hero-well-bg: rgba(255, 255, 255, 0.085);
+  --bv-hero-well-line: rgba(255, 255, 255, 0.12);
+  --bv-hero-progress-bg: linear-gradient(90deg, #32a6e3 0%, #ef6b46 100%);
+  --hero-orb-bg: radial-gradient(circle at 31% 27%, #ffffff 0%, #ffd9cb 20%, #f17854 50%, #1d90d6 85%, #0c355c 100%);
+}
+html body[data-cindy-edition="v45"][data-color-theme="cobalt"] {
+  --bv-hero-chamber-bg: radial-gradient(96% 88% at 86% 18%, rgba(223, 130, 181, 0.30) 0%, rgba(34, 60, 130, 0.44) 36%, rgba(10, 18, 42, 0) 72%), linear-gradient(148deg, #132559 0%, #0b1636 56%, #060c20 100%);
+  --bv-hero-chamber-glow: rgba(223, 130, 181, 0.26);
+  --bv-hero-chamber-glow2: rgba(78, 122, 240, 0.30);
+  --bv-hero-drop: rgba(18, 35, 86, 0.38);
+  --bv-hero-rim: rgba(162, 188, 255, 0.18);
+  --bv-hero-progress-bg: linear-gradient(90deg, #5d87f5 0%, #e491bf 100%);
+  --hero-orb-bg: radial-gradient(circle at 31% 27%, #ffffff 0%, #fad8ea 20%, #e082b7 50%, #3761d8 85%, #12215c 100%);
+}
+html body[data-cindy-edition="v45"][data-color-theme="pulse"] {
+  --bv-hero-chamber-bg: radial-gradient(96% 88% at 86% 18%, rgba(201, 55, 130, 0.32) 0%, rgba(24, 96, 130, 0.34) 38%, rgba(28, 10, 24, 0) 72%), linear-gradient(148deg, #2b1025 0%, #190917 56%, #0e050d 100%);
+  --bv-hero-chamber-glow: rgba(223, 84, 157, 0.26);
+  --bv-hero-chamber-glow2: rgba(24, 154, 198, 0.24);
+  --bv-hero-drop: rgba(48, 14, 38, 0.40);
+  --bv-hero-rim: rgba(245, 154, 200, 0.16);
+  --bv-hero-progress-bg: linear-gradient(90deg, #28a6cc 0%, #df4f99 100%);
+  --hero-orb-bg: radial-gradient(circle at 31% 27%, #ffffff 0%, #ffd9ec 20%, #e04c98 50%, #118eb9 86%, #0b2d44 100%);
+}
+html body[data-cindy-edition="v45"][data-color-theme="spidey"] {
+  --bv-hero-chamber-bg: radial-gradient(96% 88% at 86% 18%, rgba(47, 101, 217, 0.34) 0%, rgba(164, 30, 48, 0.24) 44%, rgba(10, 18, 36, 0) 74%), linear-gradient(148deg, #16284c 0%, #0d1831 56%, #070d1d 100%);
+  --bv-hero-chamber-glow: rgba(220, 69, 88, 0.26);
+  --bv-hero-chamber-glow2: rgba(47, 101, 217, 0.30);
+  --bv-hero-drop: rgba(18, 30, 62, 0.38);
+  --bv-hero-rim: rgba(154, 186, 255, 0.16);
+  --bv-hero-progress-bg: linear-gradient(90deg, #3c74ec 0%, #dc4558 100%);
+  --hero-orb-bg: radial-gradient(circle at 31% 27%, #ffffff 0%, #dce6ff 20%, #3d71e6 50%, #c9263a 86%, #4c0d18 100%);
+}
+html body[data-cindy-edition="v45"][data-color-theme="cyber"] {
+  --bv-hero-chamber-bg: radial-gradient(96% 88% at 86% 18%, rgba(15, 154, 114, 0.34) 0%, rgba(18, 128, 184, 0.30) 40%, rgba(6, 26, 24, 0) 74%), linear-gradient(148deg, #0b332b 0%, #061f1b 56%, #03110f 100%);
+  --bv-hero-chamber-glow: rgba(34, 184, 141, 0.25);
+  --bv-hero-chamber-glow2: rgba(42, 166, 224, 0.26);
+  --bv-hero-drop: rgba(6, 46, 38, 0.38);
+  --bv-hero-rim: rgba(110, 228, 194, 0.16);
+  --bv-hero-progress-bg: linear-gradient(90deg, #1ea8d8 0%, #1dbf8e 100%);
+  --hero-orb-bg: radial-gradient(circle at 31% 27%, #ffffff 0%, #d2f9ee 20%, #20ba8e 50%, #1280b8 86%, #083049 100%);
+}
+html body[data-cindy-edition="v45"][data-color-theme="miami"] {
+  --bv-hero-chamber-bg: radial-gradient(96% 88% at 86% 18%, rgba(27, 169, 155, 0.32) 0%, rgba(217, 65, 98, 0.26) 44%, rgba(8, 28, 32, 0) 74%), linear-gradient(148deg, #0f363d 0%, #082228 56%, #041317 100%);
+  --bv-hero-chamber-glow: rgba(235, 93, 125, 0.25);
+  --bv-hero-chamber-glow2: rgba(45, 200, 186, 0.28);
+  --bv-hero-drop: rgba(10, 44, 52, 0.38);
+  --bv-hero-rim: rgba(132, 226, 218, 0.16);
+  --bv-hero-progress-bg: linear-gradient(90deg, #27bfb1 0%, #ea5879 100%);
+  --hero-orb-bg: radial-gradient(circle at 31% 27%, #ffffff 0%, #d4faf6 20%, #2fcbb9 50%, #df4969 86%, #591627 100%);
+}
+html body[data-cindy-edition="v45"][data-color-theme="aurora"] {
+  --bv-hero-chamber-bg: radial-gradient(96% 88% at 86% 18%, rgba(20, 150, 110, 0.32) 0%, rgba(75, 79, 168, 0.36) 40%, rgba(10, 22, 34, 0) 74%), linear-gradient(148deg, #162944 0%, #0c182c 56%, #060e1a 100%);
+  --bv-hero-chamber-glow: rgba(45, 189, 145, 0.24);
+  --bv-hero-chamber-glow2: rgba(117, 121, 214, 0.28);
+  --bv-hero-drop: rgba(16, 32, 58, 0.38);
+  --bv-hero-rim: rgba(146, 224, 198, 0.16);
+  --bv-hero-progress-bg: linear-gradient(90deg, #6870d8 0%, #24b689 100%);
+  --hero-orb-bg: radial-gradient(circle at 31% 27%, #ffffff 0%, #d4f8ed 20%, #28b88d 50%, #5257b8 86%, #1e2154 100%);
+}
+html body[data-cindy-edition="v45"][data-color-theme="blue"] {
+  --bv-hero-chamber-bg: radial-gradient(96% 88% at 86% 18%, rgba(56, 165, 224, 0.36) 0%, rgba(15, 100, 156, 0.36) 40%, rgba(6, 22, 38, 0) 74%), linear-gradient(148deg, #0d2f49 0%, #081e30 56%, #04101c 100%);
+  --bv-hero-chamber-glow: rgba(72, 179, 230, 0.28);
+  --bv-hero-chamber-glow2: rgba(15, 124, 184, 0.30);
+  --bv-hero-drop: rgba(8, 38, 60, 0.38);
+  --bv-hero-rim: rgba(146, 214, 250, 0.18);
+  --bv-hero-progress-bg: linear-gradient(90deg, #1b8fd0 0%, #7ad0f7 100%);
+  --hero-orb-bg: radial-gradient(circle at 31% 27%, #ffffff 0%, #dcf4ff 20%, #57b9ea 50%, #0f76b2 86%, #06304c 100%);
+}
+html body[data-cindy-edition="v45"][data-color-theme="forest"] {
+  --bv-hero-chamber-bg: radial-gradient(96% 88% at 86% 18%, rgba(69, 184, 135, 0.32) 0%, rgba(20, 104, 72, 0.36) 40%, rgba(6, 24, 16, 0) 74%), linear-gradient(148deg, #123626 0%, #0a2117 56%, #05130d 100%);
+  --bv-hero-chamber-glow: rgba(69, 184, 135, 0.24);
+  --bv-hero-chamber-glow2: rgba(24, 131, 90, 0.28);
+  --bv-hero-drop: rgba(10, 42, 28, 0.38);
+  --bv-hero-rim: rgba(142, 224, 188, 0.16);
+  --bv-hero-progress-bg: linear-gradient(90deg, #1d9668 0%, #6cd4aa 100%);
+  --hero-orb-bg: radial-gradient(circle at 31% 27%, #ffffff 0%, #d9f8ec 20%, #4ac292 50%, #147a52 86%, #073322 100%);
+}
+html body[data-cindy-edition="v45"][data-color-theme="plum"] {
+  --bv-hero-chamber-bg: radial-gradient(96% 88% at 86% 18%, rgba(171, 126, 227, 0.34) 0%, rgba(92, 42, 152, 0.40) 40%, rgba(18, 8, 32, 0) 74%), linear-gradient(148deg, #2b1549 0%, #190c2e 56%, #0e061b 100%);
+  --bv-hero-chamber-glow: rgba(171, 126, 227, 0.26);
+  --bv-hero-chamber-glow2: rgba(122, 60, 201, 0.30);
+  --bv-hero-drop: rgba(34, 14, 62, 0.40);
+  --bv-hero-rim: rgba(206, 178, 245, 0.18);
+  --bv-hero-progress-bg: linear-gradient(90deg, #8a4ce0 0%, #c8a2f7 100%);
+  --hero-orb-bg: radial-gradient(circle at 31% 27%, #ffffff 0%, #f0e6ff 20%, #ae7ae8 50%, #6f33bf 86%, #2b0f52 100%);
+}
+html body[data-cindy-edition="v45"][data-color-theme="glass"] {
+  --bv-hero-chamber-bg: radial-gradient(96% 88% at 86% 18%, rgba(118, 166, 237, 0.32) 0%, rgba(36, 76, 140, 0.38) 40%, rgba(12, 20, 34, 0) 74%), linear-gradient(148deg, #1b2b44 0%, #101a2c 56%, #080e1a 100%);
+  --bv-hero-chamber-glow: rgba(132, 176, 242, 0.24);
+  --bv-hero-chamber-glow2: rgba(44, 103, 212, 0.28);
+  --bv-hero-drop: rgba(16, 30, 56, 0.36);
+  --bv-hero-rim: rgba(182, 210, 250, 0.18);
+  --bv-hero-progress-bg: linear-gradient(90deg, #3f78e0 0%, #9ac0f7 100%);
+  --hero-orb-bg: radial-gradient(circle at 31% 27%, #ffffff 0%, #e4effe 20%, #7daee8 50%, #2f65c8 86%, #132d63 100%);
+}
+html body[data-cindy-edition="v45"][data-color-theme="lava"] {
+  --bv-hero-chamber-bg: radial-gradient(96% 88% at 86% 18%, rgba(232, 164, 39, 0.32) 0%, rgba(166, 62, 14, 0.34) 40%, rgba(28, 12, 6, 0) 74%), linear-gradient(148deg, #3b1e0f 0%, #241108 56%, #140904 100%);
+  --bv-hero-chamber-glow: rgba(244, 180, 58, 0.25);
+  --bv-hero-chamber-glow2: rgba(212, 85, 19, 0.28);
+  --bv-hero-drop: rgba(54, 20, 8, 0.42);
+  --bv-hero-rim: rgba(250, 198, 122, 0.17);
+  --bv-hero-progress-bg: linear-gradient(90deg, #d85a18 0%, #f2bf52 100%);
+  --hero-orb-bg: radial-gradient(circle at 31% 27%, #fffdf2 0%, #fde6a4 20%, #ef9c36 50%, #c84810 86%, #521806 100%);
+}
+
+/* Layer 0: Recessed Colored 3D Chamber (both light and dark outer body) */
+html body[data-cindy-edition="v45"] #workout .workout-workarea #practiceCard.practice-card,
+html body[data-cindy-edition="v45"][data-color-theme] #workout .workout-workarea #practiceCard.practice-card,
+html body[data-cindy-edition="v45"].dark[data-color-theme] #workout .workout-workarea #practiceCard.practice-card,
+html body[data-cindy-edition="v45"]:not([data-color-theme]) #workout .workout-workarea #practiceCard.practice-card {
+  position: relative !important;
+  background: var(--bv-hero-chamber-bg) !important;
+  border: 1px solid var(--bv-hero-rim) !important;
+  border-radius: 28px !important;
+  box-shadow:
+    0 20px 38px -18px var(--bv-hero-drop),
+    0 6px 14px -4px rgba(8, 12, 20, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 18px 34px -10px rgba(0, 0, 0, 0.36),
+    inset 0 -16px 30px -10px rgba(0, 0, 0, 0.38) !important;
+  color: #f7fafd !important;
+  overflow: hidden !important;
+}
+html body[data-cindy-edition="v45"].dark #workout .workout-workarea #practiceCard.practice-card {
+  box-shadow:
+    0 22px 44px -14px rgba(0, 0, 0, 0.72),
+    0 2px 10px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 18px 36px -8px rgba(0, 0, 0, 0.50),
+    inset 0 -16px 30px -10px rgba(0, 0, 0, 0.48) !important;
+}
+
+/* Restore and upgrade recessed chamber vignette + parallax wall light pool */
+html body[data-cindy-edition="v45"] #practiceCard .cindy-room-vignette {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  border-radius: inherit !important;
+  background:
+    radial-gradient(64% 62% at calc(83% + var(--room-px, 0px) * -1.4) calc(22% + var(--room-py, 0px) * -1.4), var(--bv-hero-chamber-glow2) 0%, transparent 64%),
+    radial-gradient(48% 48% at calc(76% + var(--room-px, 0px) * -0.9) calc(34% + var(--room-py, 0px) * -0.9), var(--bv-hero-chamber-glow) 0%, transparent 66%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.015) 28%, transparent 50%),
+    radial-gradient(116% 96% at 50% 46%, transparent 48%, rgba(0, 0, 0, 0.42) 100%) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07) !important;
+}
+html body[data-cindy-edition="v45"][data-performance-mode="sport"] #practiceCard .cindy-room-vignette {
+  background:
+    radial-gradient(64% 62% at 83% 22%, var(--bv-hero-chamber-glow2) 0%, transparent 64%),
+    radial-gradient(116% 96% at 50% 46%, transparent 48%, rgba(0, 0, 0, 0.40) 100%) !important;
+}
+
+/* Layer 1: Orb & Canvas stay cleanly recessed behind floating digits */
+html body[data-cindy-edition="v45"] #practiceCard .cindy-orb-canvas,
+html body[data-cindy-edition="v45"] #practiceCard #cindyOrb {
+  z-index: 1 !important;
+}
+html body[data-cindy-edition="v45"] #cindyOrb .cindy-orb-core {
+  background: var(--hero-orb-bg) !important;
+  box-shadow:
+    inset -6px -8px 14px rgba(0, 0, 0, 0.34),
+    inset 4px 5px 10px rgba(255, 255, 255, 0.62),
+    0 12px 26px rgba(0, 0, 0, 0.40) !important;
+}
+html body[data-cindy-edition="v45"] #cindyOrb .cindy-orb-wave {
+  border-width: 1.5px !important;
+  border-color: color-mix(in srgb, var(--bv-accent-2) 62%, #ffffff 28%) !important;
+}
+html body[data-cindy-edition="v45"] #cindyOrb.cindy-orb:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.90) !important;
+  outline-offset: 4px !important;
+}
+
+/* Layer 2: Smoked Glass Instrument Wells inside chamber */
+html body[data-cindy-edition="v45"] #workout #practiceCard #exerciseTotals,
+html body[data-cindy-edition="v45"] #workout #practiceCard .pace-wrap,
+html body[data-cindy-edition="v45"] #workout #practiceCard .practice-top,
+html body[data-cindy-edition="v45"] #workout #practiceCard .timer-block,
+html body[data-cindy-edition="v45"] #workout #practiceCard .workout-round-status {
+  position: relative !important;
+  z-index: 3 !important;
+}
+html body[data-cindy-edition="v45"] #workout #practiceCard #exerciseTotals .exercise-total,
+html body[data-cindy-edition="v45"][data-color-theme] #workout #practiceCard #exerciseTotals .exercise-total,
+html body[data-cindy-edition="v45"]:not([data-color-theme]) #workout #practiceCard #exerciseTotals .exercise-total {
+  background: var(--bv-hero-well-bg) !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  box-shadow:
+    inset 0 1px 0 var(--bv-hero-well-line),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.24),
+    0 6px 16px -8px rgba(0, 0, 0, 0.42) !important;
+  backdrop-filter: blur(8px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(130%) !important;
+}
+html body[data-cindy-edition="v45"][data-glass-blur="off"] #workout #practiceCard #exerciseTotals .exercise-total,
+html body[data-cindy-edition="v45"][data-performance-mode="sport"] #workout #practiceCard #exerciseTotals .exercise-total {
+  background: rgba(255, 255, 255, 0.095) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html body[data-cindy-edition="v45"] #workout #practiceCard #exerciseTotals .exercise-total b,
+html body[data-cindy-edition="v45"][data-color-theme] #workout #practiceCard #exerciseTotals .exercise-total b,
+html body[data-cindy-edition="v45"]:not([data-color-theme]) #workout #practiceCard #exerciseTotals .exercise-total b {
+  color: #ffffff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.26) !important;
+}
+html body[data-cindy-edition="v45"] #workout #practiceCard #exerciseTotals .exercise-total span,
+html body[data-cindy-edition="v45"][data-color-theme] #workout #practiceCard #exerciseTotals .exercise-total span,
+html body[data-cindy-edition="v45"]:not([data-color-theme]) #workout #practiceCard #exerciseTotals .exercise-total span {
+  color: rgba(226, 236, 248, 0.78) !important;
+}
+
+/* Layer 3: Crisp White Floating Numerals & Dual-Tone Pace Bar */
+html body[data-cindy-edition="v45"] .workout-workarea .practice-card #modeLabel:not(#__bv__),
+html body[data-cindy-edition="v45"][data-color-theme] #practiceCard .session-kicker:not(#__bv__),
+html body[data-cindy-edition="v45"][data-color-theme] #practiceCard #modeLabel:not(#__bv__),
+html body[data-cindy-edition="v45"]:not([data-color-theme]) #practiceCard .session-kicker:not(#__bv__),
+html body[data-cindy-edition="v45"]:not([data-color-theme]) #practiceCard #modeLabel:not(#__bv__) {
+  color: rgba(235, 243, 252, 0.88) !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28) !important;
+}
+html body[data-cindy-edition="v45"] #practiceCard .session-kicker i:not(#__bv__),
+html body[data-cindy-edition="v45"][data-color-theme] #practiceCard .session-kicker i:not(#__bv__),
+html body[data-cindy-edition="v45"]:not([data-color-theme]) #practiceCard .session-kicker i:not(#__bv__) {
+  background: color-mix(in srgb, var(--bv-accent-2) 65%, #ffffff 35%) !important;
+}
+html body[data-cindy-edition="v45"][data-color-theme] #practiceCard #timer:not(#__bv__),
+html body[data-cindy-edition="v45"]:not([data-color-theme]) #practiceCard #timer:not(#__bv__),
+html body[data-cindy-edition="v45"] #practiceCard.is-live .meter:not(#__bv__),
+html body[data-cindy-edition="v45"] #practiceCard.practice-card .meter:not(#__bv__) {
+  color: #ffffff !important;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.36) !important;
+}
+html body[data-cindy-edition="v45"] #practiceCard .meter-caption,
+html body[data-cindy-edition="v45"][data-color-theme] #practiceCard .meter-caption,
+html body[data-cindy-edition="v45"] #practiceCard #workoutRoundStatus,
+html body[data-cindy-edition="v45"] #practiceCard #workoutRoundStatus small {
+  color: rgba(226, 236, 248, 0.78) !important;
+}
+html body[data-cindy-edition="v45"] #practiceCard .pace-label:not(#__bv__),
+html body[data-cindy-edition="v45"][data-color-theme] #practiceCard .pace-label:not(#__bv__),
+html body[data-cindy-edition="v45"][data-color-theme] #practiceCard :is(#paceLabelTitle, #paceCaption):not(#__bv__),
+html body[data-cindy-edition="v45"]:not([data-color-theme]) #practiceCard :is(#paceLabelTitle, #paceCaption):not(#__bv__) {
+  color: rgba(226, 236, 248, 0.76) !important;
+}
+html body[data-cindy-edition="v45"] #practiceCard .pace-track,
+html body[data-cindy-edition="v45"][data-color-theme] #practiceCard .pace-track {
+  background: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32) !important;
+}
+html body[data-cindy-edition="v45"] #practiceCard #timeProgress,
+html body[data-cindy-edition="v45"][data-color-theme] #practiceCard #timeProgress {
+  background: var(--bv-hero-progress-bg) !important;
+}
+html body[data-cindy-edition="v45"] #practiceCard .pace-marker.start {
+  background: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* Tactile specular finish on primary button: taller ready state, seated active state, crisp press */
+html body[data-cindy-edition="v45"][data-color-theme]:is(.dark, :not(.dark)) #workout .workout-workarea .action-deck:not(.is-session-active) #primaryAction.primary:not(#__bv1__):not(#__bv2__),
+html body[data-cindy-edition="v45"]:is(.dark, :not(.dark)):not([data-color-theme]) #workout .workout-workarea .action-deck:not(.is-session-active) #primaryAction.primary:not(#__bv1__):not(#__bv2__) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 12px 24px -6px color-mix(in srgb, var(--bv-accent) 46%, transparent),
+    0 3px 6px rgba(17, 19, 21, 0.16) !important;
+}
+html body[data-cindy-edition="v45"][data-color-theme]:is(.dark, :not(.dark)) #workout .workout-workarea .action-deck.is-session-active #primaryAction:is(.primary, .lap-pad, .add-round-action, .is-paused):not(#__bv1__):not(#__bv2__),
+html body[data-cindy-edition="v45"]:is(.dark, :not(.dark)):not([data-color-theme]) #workout .workout-workarea .action-deck.is-session-active #primaryAction:is(.primary, .lap-pad, .add-round-action, .is-paused):not(#__bv1__):not(#__bv2__) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+    0 7px 14px -5px color-mix(in srgb, var(--bv-accent) 36%, transparent),
+    0 1px 3px rgba(17, 19, 21, 0.12) !important;
+}
+html body[data-cindy-edition="v45"][data-color-theme]:is(.dark, :not(.dark)) #workout .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) #primaryAction:is(.primary, .lap-pad, .add-round-action, .is-paused):is(:active, .is-physical-press):not(#__bv1__):not(#__bv2__),
+html body[data-cindy-edition="v45"]:is(.dark, :not(.dark)):not([data-color-theme]) #workout .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) #primaryAction:is(.primary, .lap-pad, .add-round-action, .is-paused):is(:active, .is-physical-press):not(#__bv1__):not(#__bv2__) {
+  transform: translateY(2px) scale(0.985) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 3px 8px -3px color-mix(in srgb, var(--bv-accent) 30%, transparent) !important;
+}
+
+/* Keep 320px short screen ergonomics exact */
+@media (max-width: 350px) {
+  html body .wordmark,
+  html body[data-color-theme] .wordmark {
+    font-size: 13px !important;
+    gap: 6px !important;
+  }
+  html body .wordmark i,
+  html body[data-color-theme] .wordmark i {
+    width: 15px !important;
+    height: 15px !important;
+  }
+  html body .nav .nav-inner button {
+    font-size: 10.5px !important;
+    padding-inline: 2px !important;
+    letter-spacing: -0.01em !important;
+  }
+}
+@media (max-width: 350px), (max-height: 640px) {
+  html body #workout.active #practiceCard #timer {
+    font-size: 44px !important;
+  }
+  html body #workout.active #practiceCard + .action-deck #primaryAction.primary,
+  html body[data-color-theme] #workout.active .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)) #primaryAction.primary:not(#__none__) {
+    min-height: 62px !important;
+    height: 62px !important;
+    max-height: 62px !important;
+  }
+  body.cindy-workout-active #toast.toast {
+    bottom: auto !important;
+    top: calc(58px + env(safe-area-inset-top, 0px)) !important;
+    min-height: 36px !important;
+    padding: 7px 14px !important;
+    font-size: 12px !important;
+  }
+}
