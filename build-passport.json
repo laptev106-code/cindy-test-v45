@@ -9,7 +9,7 @@
     },
     "coach_core_v3/coach_integration_v3.js": {
       "bytes": 16516,
-      "sha256": "c88747dee289d1593227b04d106e81e87261946223c078b5d37060355ff49d9f"
+      "sha256": "b145341c09cdf55045ad1619b003a59b21aee2fc6d7b16cb1e764cef796290b4"
     },
     "coach_core_v3/program_pack_v3.js": {
       "bytes": 7287,
@@ -41,7 +41,7 @@
     },
     "service-worker.js": {
       "bytes": 4262,
-      "sha256": "8a7a11c2eaf61c33d434c4744f2a2fefefceee258f3c4a4642c89ccc637f6293"
+      "sha256": "93204a709e893ee8f39a385e66e305ce27723c84d6e662c792c9a28d26718aec"
     },
     "src/application/coach/coach_application_service_v3.js": {
       "bytes": 57985,
@@ -132,13 +132,13 @@
       "sha256": "5de2716b48debe6cd17e9e9d732f2cd920c44d9ee1135924ee3e645ff04f9c2a"
     },
     "styles/bevel.css": {
-      "bytes": 83223,
-      "sha256": "011f6a1f939a5c6ac46d395eb60893e6f36ffcd542f8573e6d3f5d728efe01f1"
+      "bytes": 105164,
+      "sha256": "49d9223551dc04844069c641975616563b6325cb4544a2674beac9e742cef168"
     },
     "styles/theme.css": {
       "bytes": 395732,
       "sha256": "701889d7c12c0b6a282cda7e4cddd1fbb4972b8a2c5e2b5c1d091dfde77dccc9"
     }
   },
-  "passportHash": "de36f390868a17e5eeb6d72c19c094c5274c48dffba21a8c0aff891b9c22a563"
+  "passportHash": "b288cd8071b8272cf3dc6c7c3f00eacec6deebbed0e7d0e5864337efc1984963"
 }

@@ -1608,6 +1608,336 @@ html body[data-cindy-edition="v45"]:is(.dark, :not(.dark)):not([data-color-theme
     0 3px 8px -3px color-mix(in srgb, var(--bv-accent) 30%, transparent) !important;
 }
 
+/* ==========================================================================
+   13. Calibrated Soft-Bevel Tactile Button & Switch System (V4.5)
+   Middle ground between flat V4 paper and chunky V3 3D skirt:
+   1px top highlight + subtle 1.5-2.5px physical rim + soft grounded shadow.
+   ========================================================================== */
+:root,
+html body {
+  --bv-btn-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --bv-key-top: rgba(255, 255, 255, 0.88);
+  --bv-key-rim: rgba(17, 19, 21, 0.13);
+  --bv-key-edge: rgba(17, 19, 21, 0.06);
+  --bv-key-ambient: rgba(17, 19, 21, 0.09);
+  --bv-key-fill: linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
+  --bv-key-well-fill: linear-gradient(180deg, #f5f5f7 0%, #ebebef 100%);
+  --bv-key-pressed-shadow: inset 0 2px 4px rgba(17, 19, 21, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0 rgba(17, 19, 21, 0);
+  --bv-trough-shadow: inset 0 1.5px 3px rgba(17, 19, 21, 0.075), inset 0 0 0 1px rgba(17, 19, 21, 0.035);
+  --bv-pill-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(17, 19, 21, 0.05), 0 1.5px 0 rgba(17, 19, 21, 0.1), 0 3px 8px rgba(17, 19, 21, 0.08);
+  --bv-primary-rim: color-mix(in srgb, var(--bv-accent) 68%, #0d0e12);
+  --bv-primary-lip-ready: 0 2.5px 0 var(--bv-primary-rim);
+  --bv-primary-lip-live: 0 2px 0 var(--bv-primary-rim);
+  --bv-danger-rim: color-mix(in srgb, var(--bv-danger) 36%, rgba(17, 19, 21, 0.16));
+}
+html body.dark {
+  --bv-key-top: rgba(255, 255, 255, 0.12);
+  --bv-key-rim: rgba(0, 0, 0, 0.62);
+  --bv-key-edge: rgba(255, 255, 255, 0.075);
+  --bv-key-ambient: rgba(0, 0, 0, 0.42);
+  --bv-key-fill: linear-gradient(180deg, #272930 0%, #1e2025 100%);
+  --bv-key-well-fill: linear-gradient(180deg, #2a2d34 0%, #22242a 100%);
+  --bv-key-pressed-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 rgba(0, 0, 0, 0);
+  --bv-trough-shadow: inset 0 1.5px 3.5px rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --bv-pill-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.3), 0 1.5px 0 rgba(0, 0, 0, 0.56), 0 4px 10px rgba(0, 0, 0, 0.36);
+  --bv-primary-rim: color-mix(in srgb, var(--bv-accent) 52%, #000000);
+  --bv-danger-rim: rgba(0, 0, 0, 0.48);
+}
+
+/* Remove double-tap gray flash and standardize tactile timing */
+html body :is(.control, .choice, .top-icon, .stepper-button, .service-row, .equipment-chip, .exercise-chip, .result-rpe__chip, .composition-move, .pro-save, .profile-edit, .clear, .onboarding-preset, .onboarding-skip, .activity-info-btn, .switch) {
+  -webkit-tap-highlight-color: transparent;
+}
+html body :is(.control, .choice, .top-icon, .stepper-button, .service-row, .equipment-chip, .exercise-chip, .result-rpe__chip, .composition-move, .pro-save, .profile-edit, .clear, .onboarding-preset, .onboarding-skip, .activity-info-btn):not(#__tact1__) {
+  transition: transform 115ms var(--bv-btn-ease), box-shadow 140ms var(--bv-btn-ease), background-color 150ms ease, border-color 150ms ease, opacity 140ms ease !important;
+}
+
+/* --- Tier 1: Hero Primary CTA (#primaryAction) --- */
+html body[data-cindy-edition="v45"][data-color-theme]:is(.dark, :not(.dark)) #workout .workout-workarea .action-deck:not(.is-session-active) #primaryAction.primary:not(#__tact1__):not(#__tact2__),
+html body[data-cindy-edition="v45"]:is(.dark, :not(.dark)):not([data-color-theme]) #workout .workout-workarea .action-deck:not(.is-session-active) #primaryAction.primary:not(#__tact1__):not(#__tact2__) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bv-accent) 90%, #ffffff 10%) 0%, var(--bv-accent) 50%, color-mix(in srgb, var(--bv-accent) 88%, #000000 12%) 100%) !important;
+  border: 1px solid color-mix(in srgb, var(--bv-accent) 82%, #000000 18%) !important;
+  border-top-color: color-mix(in srgb, var(--bv-accent) 64%, #ffffff 36%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.14),
+    var(--bv-primary-lip-ready),
+    0 10px 20px -6px color-mix(in srgb, var(--bv-accent) 44%, transparent),
+    0 3px 6px rgba(17, 19, 21, 0.14) !important;
+  transform: translate3d(0, 0, 0);
+}
+html body[data-cindy-edition="v45"][data-color-theme]:is(.dark, :not(.dark)) #workout .workout-workarea .action-deck.is-session-active #primaryAction:is(.primary, .lap-pad, .add-round-action, .is-paused):not(#__tact1__):not(#__tact2__),
+html body[data-cindy-edition="v45"]:is(.dark, :not(.dark)):not([data-color-theme]) #workout .workout-workarea .action-deck.is-session-active #primaryAction:is(.primary, .lap-pad, .add-round-action, .is-paused):not(#__tact1__):not(#__tact2__) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bv-accent) 92%, #ffffff 8%) 0%, var(--bv-accent) 55%, color-mix(in srgb, var(--bv-accent) 86%, #000000 14%) 100%) !important;
+  border: 1px solid color-mix(in srgb, var(--bv-accent) 80%, #000000 20%) !important;
+  border-top-color: color-mix(in srgb, var(--bv-accent) 68%, #ffffff 32%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+    var(--bv-primary-lip-live),
+    0 6px 14px -5px color-mix(in srgb, var(--bv-accent) 36%, transparent),
+    0 2px 4px rgba(17, 19, 21, 0.12) !important;
+  transform: translate3d(0, 0, 0);
+}
+html body[data-cindy-edition="v45"][data-color-theme]:is(.dark, :not(.dark)) #workout .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) #primaryAction:is(.primary, .lap-pad, .add-round-action, .is-paused):is(:active, .is-physical-press):not(:disabled):not(#__tact1__):not(#__tact2__),
+html body[data-cindy-edition="v45"]:is(.dark, :not(.dark)):not([data-color-theme]) #workout .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) #primaryAction:is(.primary, .lap-pad, .add-round-action, .is-paused):is(:active, .is-physical-press):not(:disabled):not(#__tact1__):not(#__tact2__) {
+  transform: translate3d(0, 2px, 0) scale(0.982) !important;
+  box-shadow:
+    inset 0 2.5px 5px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 0 var(--bv-primary-rim),
+    0 2px 6px -2px color-mix(in srgb, var(--bv-accent) 28%, transparent) !important;
+}
+
+/* --- Other Primary CTAs (Plan Start, Result OK, Templates, Modals) --- */
+html body[data-color-theme] :is(.control.primary, #startPlanWorkout, #newWorkout, .template-start-btn, #prestartSkipBtn):not(#primaryAction):not(#__tact1__):not(#__tact2__),
+html body :is(.control.primary, #startPlanWorkout, #newWorkout, .template-start-btn, #prestartSkipBtn):not(#primaryAction):not(#__tact1__):not(#__tact2__) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bv-accent) 91%, #ffffff 9%) 0%, var(--bv-accent) 52%, color-mix(in srgb, var(--bv-accent) 88%, #000000 12%) 100%) !important;
+  border: 1px solid color-mix(in srgb, var(--bv-accent) 82%, #000000 18%) !important;
+  border-top-color: color-mix(in srgb, var(--bv-accent) 66%, #ffffff 34%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+    0 2px 0 var(--bv-primary-rim),
+    0 6px 14px -5px color-mix(in srgb, var(--bv-accent) 36%, transparent) !important;
+}
+html body :is(.control.primary, #startPlanWorkout, #newWorkout, .template-start-btn, #prestartSkipBtn):not(#primaryAction):not(:disabled):is(:active, .is-physical-press):not(#__tact1__) {
+  transform: translate3d(0, 1.5px, 0) scale(0.976) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.22),
+    0 0 0 var(--bv-primary-rim),
+    0 2px 5px -2px color-mix(in srgb, var(--bv-accent) 26%, transparent) !important;
+}
+
+/* --- Tier 2: Secondary, Utility, Coach, Topbar Icons & Action Keys --- */
+html body[data-color-theme] :is(.control.secondary, #workout #workoutCoachHost button:not(.primary):not([data-coach-apply]), .pro-save, .profile-edit, .template-menu-btn, .onboarding-preset):not(#__tact1__):not(#__tact2__),
+html body:not([data-color-theme]) :is(.control.secondary, #workout #workoutCoachHost button:not(.primary):not([data-coach-apply]), .pro-save, .profile-edit, .template-menu-btn, .onboarding-preset):not(#__tact1__):not(#__tact2__) {
+  background: var(--bv-key-fill) !important;
+  border: 1px solid var(--bv-key-edge) !important;
+  box-shadow:
+    inset 0 1px 0 var(--bv-key-top),
+    inset 0 -1px 0 rgba(17, 19, 21, 0.04),
+    0 1.5px 0 var(--bv-key-rim),
+    0 4px 10px -4px var(--bv-key-ambient) !important;
+  color: var(--bv-ink) !important;
+}
+html body.dark :is(.control.secondary, #workout #workoutCoachHost button:not(.primary):not([data-coach-apply]), .pro-save, .profile-edit, .template-menu-btn, .onboarding-preset):not(#__tact1__):not(#__tact2__) {
+  background: var(--bv-key-well-fill) !important;
+  box-shadow:
+    inset 0 1px 0 var(--bv-key-top),
+    0 1.5px 0 var(--bv-key-rim),
+    0 4px 10px -4px var(--bv-key-ambient) !important;
+}
+html body[data-color-theme] #workout #workoutCoachHost :is(button.primary, button[data-coach-apply], .coach-action-primary):not(#__tact1__) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bv-ink) 88%, #ffffff 12%) 0%, var(--bv-ink) 100%) !important;
+  color: var(--bv-surface) !important;
+  border: 1px solid rgba(0, 0, 0, 0.25) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 0 rgba(0, 0, 0, 0.4), 0 6px 14px -5px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Action Deck Pause / Voice / Stop keys */
+html body[data-color-theme]:is(.dark, :not(.dark)) #workout .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) :is(#roundButton, #voiceAction):not(#__tact1__):not(#__tact2__),
+html body:is(.dark, :not(.dark)):not([data-color-theme]) #workout .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) :is(#roundButton, #voiceAction):not(#__tact1__):not(#__tact2__) {
+  background: var(--bv-key-fill) !important;
+  border: 1px solid var(--bv-key-edge) !important;
+  box-shadow:
+    inset 0 1px 0 var(--bv-key-top),
+    inset 0 -1px 0 rgba(17, 19, 21, 0.04),
+    0 2px 0 var(--bv-key-rim),
+    0 6px 12px -4px var(--bv-key-ambient) !important;
+}
+html body[data-color-theme] #workout .workout-workarea .action-deck #voiceAction.is-listening:not(#__tact1__):not(#__tact2__) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bv-accent-soft) 75%, var(--bv-surface)) 0%, var(--bv-accent-soft) 100%) !important;
+  border: 1px solid color-mix(in srgb, var(--bv-accent) 34%, transparent) !important;
+  box-shadow:
+    inset 0 1.5px 3px color-mix(in srgb, var(--bv-accent) 18%, transparent),
+    0 1px 0 color-mix(in srgb, var(--bv-accent) 28%, transparent) !important;
+}
+html body[data-color-theme]:is(.dark, :not(.dark)) #workout .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) #stopAction:not(#__tact1__):not(#__tact2__),
+html body:is(.dark, :not(.dark)):not([data-color-theme]) #workout .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)):is(.is-paused, :not(.is-paused)) #stopAction:not(#__tact1__):not(#__tact2__),
+html body .control.stop:not(#__tact1__):not(#__tact2__),
+html body .clear:not(#__tact1__):not(#__tact2__) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bv-danger-soft) 72%, var(--bv-surface)) 0%, var(--bv-danger-soft) 100%) !important;
+  border: 1px solid color-mix(in srgb, var(--bv-danger) 18%, transparent) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 2px 0 var(--bv-danger-rim),
+    0 5px 12px -5px color-mix(in srgb, var(--bv-danger) 24%, transparent) !important;
+  color: var(--bv-danger) !important;
+}
+html body.dark .control.stop:not(#__tact1__):not(#__tact2__),
+html body.dark .clear:not(#__tact1__):not(#__tact2__),
+html body.dark #stopAction:not(#__tact1__):not(#__tact2__) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 0 var(--bv-danger-rim),
+    0 5px 12px -4px rgba(0, 0, 0, 0.36) !important;
+}
+
+/* Top bar circular icon buttons */
+html body[data-color-theme] .topbar :is(#guideShortcut, #themeToggle, #settingsShortcut):not(#__tact1__):not(#__tact2__),
+html body.dark[data-color-theme] .topbar :is(#guideShortcut, #themeToggle, #settingsShortcut):not(#__tact1__):not(#__tact2__),
+html body:not([data-color-theme]) .topbar :is(#guideShortcut, #themeToggle, #settingsShortcut):not(#__tact1__):not(#__tact2__) {
+  background: var(--bv-key-fill) !important;
+  border: 1px solid var(--bv-key-edge) !important;
+  box-shadow:
+    inset 0 1px 0 var(--bv-key-top),
+    0 1.5px 0 var(--bv-key-rim),
+    0 4px 10px -4px var(--bv-key-ambient) !important;
+}
+
+/* Stepper keys (- / +), Up/Down reorder, Info & Service rows */
+html body[data-color-theme] :is(.stepper-button, .activity-info-btn):not(#__tact1__):not(#__tact2__),
+html body :is(.stepper-button, .activity-info-btn):not(#__tact1__):not(#__tact2__) {
+  background: var(--bv-key-fill) !important;
+  border: 1px solid var(--bv-key-edge) !important;
+  box-shadow:
+    inset 0 1px 0 var(--bv-key-top),
+    0 1.5px 0 var(--bv-key-rim),
+    0 3px 7px -3px var(--bv-key-ambient) !important;
+  color: var(--bv-ink) !important;
+}
+html body .service-row:not(#__tact1__):not(#__tact2__),
+html body #profile #profileSettingsCategories .settings-accordion-item:not(.is-expanded) > button.choice:not(#__tact1__):not(#__tact2__) {
+  background: var(--bv-key-fill) !important;
+  border: 1px solid var(--bv-key-edge) !important;
+  box-shadow:
+    inset 0 1px 0 var(--bv-key-top),
+    0 1.5px 0 var(--bv-key-rim),
+    0 4px 10px -5px var(--bv-key-ambient) !important;
+}
+html body .settings-chevron:not(#__tact1__) {
+  background: var(--bv-key-fill) !important;
+  border: 1px solid var(--bv-key-edge) !important;
+  box-shadow: inset 0 1px 0 var(--bv-key-top), 0 1px 2px rgba(17, 19, 21, 0.08) !important;
+}
+html body #workout .service-row#openLapsModalBtn:not(#__tact1__) {
+  background: var(--bv-key-fill) !important;
+  border: 1px solid var(--bv-key-edge) !important;
+  box-shadow:
+    inset 0 1px 0 var(--bv-key-top),
+    0 1.5px 0 var(--bv-key-rim),
+    0 5px 12px -5px var(--bv-key-ambient) !important;
+}
+html body #programs #workoutBuilder .composition-row .composition-move:not(:disabled):not(#__tact1__) {
+  background: transparent !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+html body #programs #workoutBuilder .composition-row .composition-slot:not(:disabled):not(#__tact1__):active,
+html body #programs #workoutBuilder .composition-row .composition-move:not(:disabled):not(#__tact1__):active {
+  background: var(--bv-well-strong) !important;
+  transform: scale(0.96) !important;
+}
+
+/* --- Tier 3: Recessed Troughs + Popped Segmented Pills, Chips & Theme Keys --- */
+html body[data-color-theme] :is(.segmented, #progress .period-controls, #profile #fontScaleChoices, #profile #performanceChoices, #profile #languageChoices):not(#profileSettingsCategories):not(#__tact1__),
+html body:not([data-color-theme]) :is(.segmented, #progress .period-controls, #profile #fontScaleChoices, #profile #performanceChoices, #profile #languageChoices):not(#profileSettingsCategories):not(#__tact1__) {
+  background: var(--bv-well) !important;
+  box-shadow: var(--bv-trough-shadow) !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-item .segmented .choice.selected:not(#colorThemeChoices .choice):not(#__tact1__),
+html body[data-color-theme] :is(.segmented .choice.selected, #programs #trainingFormatSetting .segmented.three .choice.selected, #progress .period-controls .choice.selected, #progressAnalytics .choice.selected, #profile #fontScaleChoices .choice.selected, #profile #performanceChoices .choice.selected, #profile #languageChoices .choice.selected, #lightTheme.selected, #darkTheme.selected):not(.settings-accordion-item > .choice):not(#colorThemeChoices .choice):not(#__tact1__),
+html body:not([data-color-theme]) :is(.segmented .choice.selected, #progress .period-controls .choice.selected, #lightTheme.selected, #darkTheme.selected):not(.settings-accordion-item > .choice):not(#colorThemeChoices .choice):not(#__tact1__) {
+  background: var(--bv-key-fill) !important;
+  border: 1px solid var(--bv-key-edge) !important;
+  box-shadow: var(--bv-pill-shadow) !important;
+  color: var(--bv-ink) !important;
+}
+html body #programs :is(.equipment-chip, .exercise-chip):not(.selected):not(#__tact1__),
+html body .result-rpe__chip:not(.selected):not(#__tact1__),
+html body[data-color-theme] #profile #colorThemeChoices.theme-palette .choice:not(.selected):not(#__tact1__) {
+  background: var(--bv-key-well-fill) !important;
+  border: 1px solid var(--bv-key-edge) !important;
+  box-shadow:
+    inset 0 1px 0 var(--bv-key-top),
+    0 1.5px 0 var(--bv-key-rim) !important;
+}
+html body #programs :is(.equipment-chip, .exercise-chip).selected:not(#__tact1__),
+html body .result-rpe__chip.selected:not(#__tact1__) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bv-ink) 88%, #ffffff 12%) 0%, var(--bv-ink) 100%) !important;
+  color: var(--bv-surface) !important;
+  border: 1px solid rgba(0, 0, 0, 0.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1.5px 0 rgba(0, 0, 0, 0.36), 0 3px 8px -3px rgba(0, 0, 0, 0.22) !important;
+}
+html body[data-color-theme] #profile #colorThemeChoices.theme-palette .choice.selected:not(#__tact1__) {
+  background: var(--bv-key-fill) !important;
+  border: 1.5px solid var(--bv-ink) !important;
+  box-shadow: var(--bv-pill-shadow) !important;
+}
+
+/* Sculpted Toggle Switch track & thumb */
+html body[data-color-theme] .switch .slider:not(#__tact1__),
+html body .switch .slider:not(#__tact1__) {
+  box-shadow: inset 0 1.5px 3.5px rgba(17, 19, 21, 0.18), inset 0 0 0 1px rgba(17, 19, 21, 0.06) !important;
+  transition: background-color 180ms var(--bv-btn-ease), box-shadow 180ms var(--bv-btn-ease) !important;
+}
+html body[data-color-theme] .switch input:checked + .slider:not(#__tact1__),
+html body .switch input:checked + .slider:not(#__tact1__) {
+  box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.22), inset 0 0 0 1px color-mix(in srgb, var(--bv-accent) 70%, #000 30%) !important;
+}
+html body[data-color-theme] .switch .slider::after,
+html body[data-color-theme] .switch .slider::before,
+html body .switch .slider::after,
+html body .switch .slider::before {
+  background: radial-gradient(circle at 38% 30%, #ffffff 0%, #f7f7f9 68%, #e8e8ee 100%) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.24), 0 0.5px 1px rgba(0, 0, 0, 0.18), inset 0 1px 0 #ffffff !important;
+  transition: transform 200ms var(--bv-btn-ease), box-shadow 150ms var(--bv-btn-ease) !important;
+}
+html body .switch:active .slider::after,
+html body .switch:active .slider::before {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), inset 0 1px 0 #ffffff !important;
+}
+
+/* --- Unified Physical Press Response (disabled controls stay inert) --- */
+html body :is(.control.secondary, .top-icon, .stepper-button, .service-row, .equipment-chip, .exercise-chip, .result-rpe__chip, .pro-save, .profile-edit, .clear, .template-menu-btn, .onboarding-preset, .activity-info-btn):not(#primaryAction):not(:disabled):is(:active, .is-physical-press):not(#__tact1__) {
+  transform: translate3d(0, 1.5px, 0) scale(0.972) !important;
+  box-shadow: var(--bv-key-pressed-shadow) !important;
+}
+html body :is(.segmented .choice, #colorThemeChoices.theme-palette .choice):not(.settings-accordion-item > .choice):not(:disabled):active:not(#__tact1__) {
+  transform: translate3d(0, 1px, 0) scale(0.968) !important;
+}
+html body #profile #profileSettingsCategories .settings-accordion-item:not(.is-expanded) > button.choice:not(:disabled):active:not(#__tact1__) {
+  transform: translate3d(0, 1px, 0) scale(0.985) !important;
+  box-shadow: var(--bv-key-pressed-shadow) !important;
+}
+html body :is(button, .control, .choice, .stepper-button):disabled {
+  transform: none !important;
+  cursor: default !important;
+}
+
+/* Fine-pointer desktop hover lift (never sticks on touchscreens) */
+@media (hover: hover) and (pointer: fine) {
+  html body[data-cindy-edition="v45"] #workout .action-deck #primaryAction:not(:disabled):not(:active):hover {
+    filter: brightness(1.03);
+    transform: translate3d(0, -0.5px, 0);
+  }
+  html body :is(.control.secondary, .top-icon, .stepper-button, .service-row, .pro-save, .profile-edit, .template-menu-btn, .equipment-chip, .exercise-chip, .result-rpe__chip):not(:disabled):not(:active):hover {
+    transform: translate3d(0, -0.5px, 0);
+  }
+}
+
+/* Max FPS sport mode: drop heavy ambient blur shadows, keep crisp physical rim */
+html body[data-performance-mode="sport"][data-cindy-edition="v45"] #workout .action-deck:not(.is-session-active) #primaryAction.primary:not(:active) {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--bv-primary-lip-ready) !important;
+}
+html body[data-performance-mode="sport"][data-cindy-edition="v45"] #workout .action-deck.is-session-active #primaryAction:not(:active) {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), var(--bv-primary-lip-live) !important;
+}
+html body[data-performance-mode="sport"] :is(.control.secondary, .top-icon, .stepper-button, .service-row, .segmented .choice.selected) {
+  box-shadow: inset 0 1px 0 var(--bv-key-top), 0 1.5px 0 var(--bv-key-rim) !important;
+}
+
+/* Reduced motion: drop transform displacement, keep clear shadow/opacity feedback */
+@media (prefers-reduced-motion: reduce) {
+  html body :is(.control, .choice, .top-icon, .stepper-button, .service-row, .equipment-chip, .exercise-chip, .result-rpe__chip, .pro-save, .profile-edit, .clear, .template-menu-btn, .onboarding-preset, .activity-info-btn, #primaryAction):is(:active, .is-physical-press, :hover) {
+    transform: none !important;
+  }
+  html body .switch .slider::after,
+  html body .switch .slider::before {
+    transition: opacity 150ms ease !important;
+  }
+}
+
 /* Keep 320px short screen ergonomics exact */
 @media (max-width: 350px) {
   html body .wordmark,
