@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "channel": "test45",
-  "fileCount": 34,
+  "fileCount": 36,
   "files": {
     "coach_core_v3/coach_core_v3.js": {
-      "bytes": 149323,
-      "sha256": "de50a2093d94bb6421c3cb1dc03dfaf72ca8c5c6d4d8a3ff906f3ae3e73b9afe"
+      "bytes": 160919,
+      "sha256": "7ceda65b79d1f6089c592610152e8b9bcf5f20b4ec24848884bceebc8a3f00a2"
     },
     "coach_core_v3/coach_integration_v3.js": {
       "bytes": 16516,
-      "sha256": "b145341c09cdf55045ad1619b003a59b21aee2fc6d7b16cb1e764cef796290b4"
+      "sha256": "d0ef2ade670fd5a5a267e8d44366552b0b2c1531801262f38c11f328e039d532"
     },
     "coach_core_v3/program_pack_v3.js": {
       "bytes": 7287,
@@ -32,20 +32,24 @@
       "sha256": "f4b6cc325042c5a4828cd4233854d08983e1967ea8fdde473f704100305dbf32"
     },
     "index.html": {
-      "bytes": 490615,
-      "sha256": "c2d5ad95fbe45331afe05954ecc6f2b943ad1dbe47a456ed0828eebabe661718"
+      "bytes": 517062,
+      "sha256": "999808091bd455b7d3c8a3e3fff5656121dd4542e8ac68cbd80a1bc9259afa15"
     },
     "manifest.webmanifest": {
       "bytes": 992,
       "sha256": "064a4c26266014a148dc42c69969391ddf52b9a0ff24297730f2db4f5b476005"
     },
     "service-worker.js": {
-      "bytes": 4262,
-      "sha256": "93204a709e893ee8f39a385e66e305ce27723c84d6e662c792c9a28d26718aec"
+      "bytes": 4372,
+      "sha256": "21a4bb49d48c2d49593d52c74b01281200d4c2cec8d1ffaf4fe1adad483f3f95"
     },
     "src/application/coach/coach_application_service_v3.js": {
       "bytes": 57985,
       "sha256": "f773c327a276d732d32e3b872d8b9fc9658c6c6f7e062df3e2cbdbefcf8f5b0d"
+    },
+    "src/application/heart_rate/heart_rate_service.js": {
+      "bytes": 8269,
+      "sha256": "5e039d98e59e36ba5bbe18b4d0ac1988123395b23ce3c03c54cf24e75027c9d2"
     },
     "src/application/program/program_service_v3.js": {
       "bytes": 7589,
@@ -83,6 +87,10 @@
       "bytes": 4085,
       "sha256": "93bc2764eada61ccb490a00aa6ce830c2cf2c7fe46f93e4578e867ab13b5510d"
     },
+    "src/infrastructure/sensors/bluetooth_hr_adapter.js": {
+      "bytes": 11021,
+      "sha256": "cde77e865fa2a88821966b6969ade14cf52f7d1e449a6d27d299183e99f0af51"
+    },
     "src/infrastructure/storage/coach_state_migration_v3.js": {
       "bytes": 11135,
       "sha256": "44ad3e8176d27aabb99c71e11cf5f4cc3db875a2790a99793b8a92513e64f23f"
@@ -104,16 +112,16 @@
       "sha256": "dca5c05a0677a4c069f7f0b9c4923a69f94b142d34ee0465655f1c3c10a077fd"
     },
     "src/presentation/components/cindy_orb_renderer_v34.js": {
-      "bytes": 44871,
-      "sha256": "c01752d1b389244f1cb9ee50a02fb56a6bf07acbab9b4e72f1de6c81744c3c16"
+      "bytes": 54691,
+      "sha256": "5359d5fca971c88da0956b07093d05669d38c8bd3c0f1436ee69e072cd713ec8"
     },
     "src/presentation/components/leaf_components_v3.js": {
       "bytes": 1769,
       "sha256": "ed653977c60b50b519394d3f6d20585c8f05f69bdcb79a307a763c93727a9bd4"
     },
     "src/presentation/components/progress_visuals_v32.js": {
-      "bytes": 10965,
-      "sha256": "d4781ef4371decdb462cf76f22041d74e4e3dc368eb93ec71b661bae1fdebd5a"
+      "bytes": 28293,
+      "sha256": "9b4300dbc3efe079eb4223148f8dc423f3a6e8890a11e94ab32194b55d7eb018"
     },
     "src/presentation/navigation/screen_presenter_v3.js": {
       "bytes": 1115,
@@ -132,13 +140,13 @@
       "sha256": "5de2716b48debe6cd17e9e9d732f2cd920c44d9ee1135924ee3e645ff04f9c2a"
     },
     "styles/bevel.css": {
-      "bytes": 105164,
-      "sha256": "49d9223551dc04844069c641975616563b6325cb4544a2674beac9e742cef168"
+      "bytes": 120877,
+      "sha256": "5f468d9f28cc0484cbae63e2afd36c1efaa0c674e582525bdb88db63ffb0e101"
     },
     "styles/theme.css": {
       "bytes": 395732,
       "sha256": "701889d7c12c0b6a282cda7e4cddd1fbb4972b8a2c5e2b5c1d091dfde77dccc9"
     }
   },
-  "passportHash": "b288cd8071b8272cf3dc6c7c3f00eacec6deebbed0e7d0e5864337efc1984963"
+  "passportHash": "8f5dfa74d31e195121c2d963d4212f7f142f67c00469256ca73a72e2092a7b5a"
 }

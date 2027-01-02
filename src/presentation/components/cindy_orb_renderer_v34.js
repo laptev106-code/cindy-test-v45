@@ -53,6 +53,7 @@
     'uniform float uCharge;',
     'uniform float uSonar;',
     'uniform float uWake;',
+    'uniform float uVitality;',
     'uniform float uPauseMix;',
     'uniform float uCooldownMix;',
     'uniform float uDark;',
@@ -82,19 +83,79 @@
     '  vec3 outCol = vec3(0.0);',
     '  float outAlpha = 0.0;',
     '',
+    '  // Plan -1: True 5-wall perspective recessed 3D chamber (ceiling, floor, left, right, back wall)',
+    '  float vitEnergy = mix(0.42, 1.0, uVitality);',
+    '  vec2 pShift = clamp(-uParallax * vec2(11.0, 8.5), vec2(-16.0, -12.0), vec2(16.0, 12.0));',
+    '  float bx0 = clamp(uCardSize.x * 0.115 + pShift.x, 16.0, uCardSize.x * 0.24);',
+    '  float bx1 = clamp(uCardSize.x * 0.885 + pShift.x, uCardSize.x * 0.76, uCardSize.x - 16.0);',
+    '  float by0 = clamp(uCardSize.y * 0.145 + pShift.y, 16.0, uCardSize.y * 0.28);',
+    '  float by1 = clamp(uCardSize.y * 0.855 + pShift.y, uCardSize.y * 0.72, uCardSize.y - 16.0);',
+    '  float tL = fragPx.x / max(1.0, bx0);',
+    '  float tR = (uCardSize.x - fragPx.x) / max(1.0, uCardSize.x - bx1);',
+    '  float tT = fragPx.y / max(1.0, by0);',
+    '  float tB = (uCardSize.y - fragPx.y) / max(1.0, uCardSize.y - by1);',
+    '  float minLR = min(tL, tR);',
+    '  float minTB = min(tT, tB);',
+    '  float minT = min(minLR, minTB);',
+    '  float secondT = max(minLR, minTB);',
+    '  float isBack = step(1.0, minT);',
+    '  float wallDepth = clamp(minT, 0.0, 1.0);',
+    '  float isLeft = (1.0 - isBack) * step(tL, minT + 0.0001) * step(tL, tR);',
+    '  float isRight = (1.0 - isBack) * (1.0 - isLeft) * step(tR, minT + 0.0001);',
+    '  float isTop = (1.0 - isBack) * (1.0 - isLeft) * (1.0 - isRight) * step(tT, minT + 0.0001);',
+    '  float isBottom = (1.0 - isBack) * (1.0 - isLeft) * (1.0 - isRight) * (1.0 - isTop);',
+    '',
+    '  // Architectural studio wall tints derived from active theme',
+    '  vec3 wallTint = mix(uCoreB, uRim, 0.28);',
+    '  vec3 roomCol = vec3(0.0);',
+    '  float roomAlpha = 0.0;',
+    '  if (isBack > 0.5) {',
+    '    // Recessed matte back wall: darker center depth + perimeter AO crease',
+    '    vec2 backUv = (fragPx - vec2(bx0, by0)) / max(vec2(1.0), vec2(bx1 - bx0, by1 - by0));',
+    '    float edgeDist = min(min(backUv.x, 1.0 - backUv.x), min(backUv.y, 1.0 - backUv.y));',
+    '    float backAo = exp(-edgeDist * 13.0) * 0.44;',
+    '    float backSeamHi = exp(-edgeDist * 48.0) * 0.08;',
+    '    roomCol = mix(vec3(0.015, 0.022, 0.036), wallTint * 0.14, 0.24) + mix(uRim, vec3(1.0), 0.35) * backSeamHi;',
+    '    roomAlpha = clamp(0.24 + backAo, 0.0, 0.72);',
+    '  } else {',
+    '    // 4 angled perspective walls receding from glass bezel (wallDepth=0) to back wall (wallDepth=1)',
+    '    float diagDist = abs(secondT - minT);',
+    '    float diagAo = exp(-diagDist * 14.0) * 0.42;',
+    '    float backCrease = exp(-(1.0 - wallDepth) * 18.0) * 0.36;',
+    '    float frontBezel = exp(-wallDepth * 22.0) * 0.12;',
+    '    float wallShade = isTop * mix(0.06, 0.015, wallDepth)',
+    '                    + isBottom * mix(0.18, 0.08, wallDepth)',
+    '                    + isLeft * mix(0.12, 0.04, wallDepth)',
+    '                    + isRight * mix(0.16, 0.06, wallDepth);',
+    '    // Subtle 1px light catch on bottom/right perspective seams for crisp geometry',
+    '    float seamSpec = exp(-diagDist * 65.0) * (isBottom * 0.14 + isRight * 0.11 + isLeft * 0.05 + isTop * 0.04);',
+    '    float backEdgeHi = exp(-(1.0 - wallDepth) * 55.0) * (isBottom * 0.14 + isRight * 0.09);',
+    '    // Colored orb bounce light projected onto right wall and floor',
+    '    float rightBounce = isRight * exp(-pow((fragPx.y - uOrbCenter.y) / max(32.0, uOrbRadius * 2.1), 2.0)) * (0.24 + uGlow * 0.16) * vitEnergy * uWake;',
+    '    float floorBounce = isBottom * exp(-pow((fragPx.x - uOrbCenter.x) / max(44.0, uOrbRadius * 2.8), 2.0)) * (0.18 + uGlow * 0.12) * vitEnergy * uWake;',
+    '    vec3 bounceCol = mix(uCoreB, uRim, 0.58) * (rightBounce + floorBounce);',
+    '    vec3 baseWallCol = mix(vec3(0.02, 0.03, 0.05), wallTint, 0.32) * (0.45 + wallShade * 4.2);',
+    '    roomCol = baseWallCol + bounceCol + mix(uRim, vec3(1.0), 0.55) * (seamSpec + backEdgeHi + frontBezel * (isTop * 0.6 + isBottom * 0.3));',
+    '    roomCol *= (1.0 - diagAo * 0.68 - backCrease * 0.58);',
+    '    roomAlpha = clamp(0.32 + wallDepth * 0.16 + diagAo * 0.34 + backCrease * 0.28 + (rightBounce + floorBounce) * 0.42, 0.0, 0.78);',
+    '  }',
+    '  outCol = roomCol;',
+    '  outAlpha = roomAlpha;',
+    '',
     '  // Plan 0: Grounded recessed chamber contact shadow + colored caustic pool on back wall',
     '  vec2 shadowCenter = uOrbCenter + vec2(mix(1.0, 2.5, uDark), mix(7.0, 9.5, uDark)) - uParallax * 4.2;',
     '  float shadowSigma = uOrbRadius * (1.02 + uPz * 0.18);',
     '  float sDist = length(fragPx - shadowCenter);',
-    '  float wallShadow = exp(-pow(sDist / max(1.0, shadowSigma), 2.0)) * mix(0.16, 0.42, uDark) * uWake;',
+    '  float wallShadow = exp(-pow(sDist / max(1.0, shadowSigma), 2.0)) * mix(0.22, 0.46, uDark) * uWake;',
     '',
     '  vec2 causticCenter = uOrbCenter + vec2(-3.5, 8.0) + uParallax * 4.2;',
-    '  float causticSigma = uOrbRadius * (1.48 + uGlow * 0.24);',
+    '  float causticSigma = uOrbRadius * (1.55 + uGlow * 0.26) * mix(0.76, 1.0, uVitality);',
     '  float cDist = length(fragPx - causticCenter);',
-    '  float caustic = exp(-pow(cDist / max(1.0, causticSigma), 2.0)) * (mix(0.06, 0.14, uDark) + uGlow * mix(0.06, 0.11, uDark)) * uWake;',
+    '  float caustic = exp(-pow(cDist / max(1.0, causticSigma), 2.0)) * (mix(0.08, 0.16, uDark) + uGlow * mix(0.07, 0.12, uDark)) * uWake * vitEnergy;',
     '  vec3 causticCol = mix(uCoreB, uRim, 0.52);',
-    '  outCol = mix(vec3(0.05, 0.06, 0.09) * wallShadow, causticCol * caustic, caustic / max(0.001, wallShadow * 0.58 + caustic));',
-    '  outAlpha = clamp(wallShadow * mix(0.85, 0.52, uDark) + caustic * mix(0.32, 0.68, uDark), 0.0, 1.0);',
+    '  outCol = mix(outCol, vec3(0.02, 0.03, 0.05), clamp(wallShadow * 0.72, 0.0, 0.72));',
+    '  outCol += causticCol * caustic;',
+    '  outAlpha = clamp(outAlpha + wallShadow * 0.34 + caustic * 0.44, 0.0, 1.0);',
     '',
     '  // Plan 1: Luminous spatial wave rings attenuated cleanly behind #timer',
     '  float textAtten = mix(1.0, 0.28, safeTextCover(fragPx));',
@@ -140,7 +201,7 @@
     '  vec2 dOrb = (fragPx - uOrbCenter) / (uOrbRadius * safeScale);',
     '  float dist = length(dOrb);',
     '',
-    '  float aura = exp(-max(0.0, dist - 0.94) * 5.2) * mix(0.04, 0.11, uDark) * uWake;',
+    '  float aura = exp(-max(0.0, dist - 0.94) * 5.2) * mix(0.04, 0.11, uDark) * uWake * vitEnergy;',
     '  outCol += mix(uCoreA, uRim, 0.52) * aura;',
     '  outAlpha = clamp(outAlpha + aura * 0.44, 0.0, 1.0);',
     '',
@@ -172,10 +233,12 @@
     '    float mixField = clamp(0.5 + 0.34 * f1 + 0.22 * f2 + (-dOrb.y * 0.22 - dOrb.x * 0.14), 0.0, 1.0);',
     '',
     '    vec3 innerCol = mix(uCoreB, uCoreA, smoothstep(0.14, 0.86, mixField));',
+    '    float innerLuma = dot(innerCol, vec3(0.299, 0.587, 0.114));',
+    '    innerCol = mix(vec3(innerLuma * 0.78), innerCol, mix(0.34, 1.0, uVitality));',
     '    // Bevel pearlescent tint on Light mode, richer satin glass on Dark mode',
     '    vec3 pastelBase = mix(vec3(0.97, 0.975, 0.985), innerCol, 0.66);',
     '    innerCol = mix(pastelBase, innerCol, uDark);',
-    '    float coreGlow = pow(nz, 1.55) * (0.16 + uGlow * 0.16);',
+    '    float coreGlow = pow(nz, 1.55) * (0.16 + uGlow * 0.16) * vitEnergy;',
     '    innerCol += mix(vec3(1.0), uCoreA, 0.28) * coreGlow * mix(0.28, 0.28, uDark);',
     '',
     '    // Smooth studio spherical shading (soft natural wrap light, zero black rim on Light mode)',
@@ -189,8 +252,8 @@
     '    float dispAmt = uDispersion * 0.14;',
     '    float fresR = pow(clamp(1.0 - nz + dispAmt * 0.10, 0.0, 1.0), 3.1);',
     '    float fresB = pow(clamp(1.0 - nz - dispAmt * 0.09, 0.0, 1.0), 2.85);',
-    '    vec3 lightRim = mix(vec3(1.0), uCoreA, 0.25) * vec3(fresR, fresnel, fresB) * 0.52;',
-    '    vec3 darkRim = uRim * vec3(fresR, fresnel, fresB) * (0.54 + uGlow * 0.26);',
+    '    vec3 lightRim = mix(vec3(1.0), uCoreA, 0.25) * vec3(fresR, fresnel, fresB) * 0.52 * mix(0.65, 1.0, uVitality);',
+    '    vec3 darkRim = uRim * vec3(fresR, fresnel, fresB) * (0.54 + uGlow * 0.26) * mix(0.55, 1.0, uVitality);',
     '    vec3 rimCol = mix(lightRim, darkRim, uDark);',
     '    if (uDispersion > 0.02) {',
     '      rimCol += vec3(0.26, -0.04, 0.30) * (fresR - fresB) * uDispersion * 2.0;',
@@ -295,8 +358,17 @@
       glow: 0.25, vglow: 0, tglow: 0.25,
       disp: 0, vdisp: 0, tdisp: 0,
       wake: 0.05, vwake: 0, twake: 1.0,
+      vitality: 1.0, vvitality: 0, tvitality: 1.0,
       parallaxX: 0, parallaxY: 0, tParallaxX: 0, tParallaxY: 0,
       shakeAmp: 0, shakePhase: 0
+    };
+
+    var hrState = {
+      bpm: 0,
+      active: false,
+      enabled: true,
+      phase: 0,
+      pulseEnv: 0
     };
 
     var appState = {
@@ -308,11 +380,36 @@
       pauseMix: 0,
       cooldownMix: 0,
       sonarMix: 0,
+      daysInactive: null,
+      hasHistory: false,
       modalOpen: false,
       workoutVisible: true,
       themeName: 'flux',
       dark: false
     };
+
+    function computeVitalityFromGap(daysInactive, hasHistory) {
+      if (!hasHistory || daysInactive == null || !Number.isFinite(daysInactive) || daysInactive <= 2) return 1.0;
+      if (daysInactive <= 4) return 0.84;
+      if (daysInactive <= 7) return 0.64;
+      return 0.42;
+    }
+
+    function vitalityTier(v) {
+      if (v >= 0.95) return 'charged';
+      if (v >= 0.78) return 'calm';
+      if (v >= 0.56) return 'tired';
+      return 'dormant';
+    }
+
+    function syncOrbVitalityDom(v) {
+      if (!orbBtn || !orbBtn.dataset) return;
+      var safeV = clamp(Number(v) || 0.42, 0.42, 1.0);
+      if (orbBtn.style && orbBtn.style.setProperty) {
+        orbBtn.style.setProperty('--orb-vitality', safeV.toFixed(2));
+      }
+      orbBtn.dataset.orbVitalityState = vitalityTier(safeV);
+    }
 
     var curColor = {
       coreA: THEME_PALETTES.flux.coreA.slice(),
@@ -581,6 +678,7 @@
         uCharge: gl.getUniformLocation(prog, 'uCharge'),
         uSonar: gl.getUniformLocation(prog, 'uSonar'),
         uWake: gl.getUniformLocation(prog, 'uWake'),
+        uVitality: gl.getUniformLocation(prog, 'uVitality'),
         uPauseMix: gl.getUniformLocation(prog, 'uPauseMix'),
         uCooldownMix: gl.getUniformLocation(prog, 'uCooldownMix'),
         uDark: gl.getUniformLocation(prog, 'uDark'),
@@ -613,17 +711,16 @@
       simTime += dt;
 
       // Orbit target: Lissajous +/- 6px (IDLE/RUNNING), clamped to 0 when PRESTART/PAUSED
-      var orbitAmp = 1.0;
-      var vortexRate = 0.35;
+      var vit = clamp(spring.vitality, 0.42, 1.0);
+      var sagY = (appState.status === 'idle' || appState.status === 'finished') ? (1.0 - vit) * 15.0 : 0;
+      var vortexRate = lerp(0.14, 0.35, vit);
       var wavePeriod = 2.4;
       if (appState.status === 'prestart') {
-        orbitAmp = 0.0;
         vortexRate = 0.75;
         spring.tz = 0.16;
         spring.tx = -4.0;
         spring.ty = 2.0;
       } else if (appState.status === 'paused') {
-        orbitAmp = 0.0;
         vortexRate = 0.18;
         spring.tz = -0.25;
         spring.tx = 0;
@@ -637,10 +734,31 @@
         spring.tx = Math.sin(simTime * (Math.PI * 2 / 5.7)) * 5.2;
         spring.ty = Math.cos(simTime * (Math.PI * 2 / 4.1)) * 4.5;
       } else {
-        // idle / finished
-        spring.tz = 0.03 * Math.sin(simTime * 1.9);
-        spring.tx = Math.sin(simTime * (Math.PI * 2 / 5.7)) * 5.8;
-        spring.ty = Math.cos(simTime * (Math.PI * 2 / 4.1)) * 5.2;
+        // idle / finished — vitality modulates breathe speed, float amplitude and vertical sag
+        var idleFreq = lerp(0.75, 1.9, vit);
+        var floatAmp = lerp(0.28, 1.0, vit);
+        spring.tz = 0.03 * Math.sin(simTime * idleFreq) - (1.0 - vit) * 0.14;
+        spring.tx = Math.sin(simTime * (Math.PI * 2 / lerp(9.4, 5.7, vit))) * (5.8 * floatAmp);
+        spring.ty = sagY + Math.cos(simTime * (Math.PI * 2 / lerp(7.2, 4.1, vit))) * (5.2 * floatAmp);
+      }
+
+      // Subtle continuous-phase heart rate pulse modulation (no wave-buffer spam)
+      var hrScaleAdd = 0;
+      var hrGlowAdd = 0;
+      if (hrState.active && hrState.enabled && hrState.bpm > 0) {
+        var safeBpm = clamp(hrState.bpm, 35, 220);
+        hrState.phase = (hrState.phase + dt * (safeBpm / 60)) % 1.0;
+        var ph = hrState.phase;
+        var env = 0;
+        if (ph < 0.14) env = Math.sin((ph / 0.14) * (Math.PI * 0.5));
+        else if (ph < 0.52) env = Math.pow(1.0 - (ph - 0.14) / 0.38, 1.8);
+        hrState.pulseEnv = env;
+        var intensity = lerp(0.022, 0.038, clamp((safeBpm - 60) / 110, 0, 1));
+        hrScaleAdd = env * intensity;
+        hrGlowAdd = env * 0.14;
+        vortexRate += env * lerp(0.08, 0.28, clamp((safeBpm - 60) / 110, 0, 1));
+      } else {
+        hrState.pulseEnv = Math.max(0, hrState.pulseEnv - dt * 6.0);
       }
 
       if (spinBurst > 0.005) {
@@ -673,14 +791,15 @@
       } else {
         appState.charge = Math.max(0, appState.charge - dt * 5.0);
         var pauseScale = appState.status === 'paused' ? 0.90 : (appState.status === 'prestart' ? 1.04 : 1.0);
-        spring.tsx = pauseScale;
-        spring.tsy = pauseScale;
+        var restSag = (appState.status === 'idle' || appState.status === 'finished') ? (1.0 - vit) : 0;
+        spring.tsx = pauseScale * (1.0 + restSag * 0.08) + hrScaleAdd;
+        spring.tsy = pauseScale * (1.0 - restSag * 0.12) + hrScaleAdd;
         if (appState.status === 'paused') {
-          spring.tglow = 0.22 + 0.12 * Math.sin(simTime * (Math.PI * 2 / 3.4));
+          spring.tglow = 0.22 + 0.12 * Math.sin(simTime * (Math.PI * 2 / 3.4)) + hrGlowAdd;
         } else if (appState.status === 'running') {
-          spring.tglow = appState.nearFinish ? 0.62 : 0.38;
+          spring.tglow = (appState.nearFinish ? 0.62 : 0.38) + hrGlowAdd;
         } else if (appState.status !== 'prestart') {
-          spring.tglow = 0.25;
+          spring.tglow = lerp(0.11, 0.25, vit) + hrGlowAdd;
         }
       }
 
@@ -710,6 +829,7 @@
       stepSpring('glow', 'vglow', 'tglow', 80, 12, dt);
       stepSpring('disp', 'vdisp', 'tdisp', 120, 13, dt);
       stepSpring('wake', 'vwake', 'twake', 75, 13, dt);
+      stepSpring('vitality', 'vvitality', 'tvitality', 32, 11, dt);
 
       spring.tdisp = 0;
 
@@ -743,6 +863,7 @@
       gl.uniform1f(uniforms.uCharge, appState.charge);
       gl.uniform1f(uniforms.uSonar, appState.sonarMix);
       gl.uniform1f(uniforms.uWake, clamp(spring.wake, 0, 1));
+      gl.uniform1f(uniforms.uVitality, clamp(spring.vitality, 0.40, 1.0));
       gl.uniform1f(uniforms.uPauseMix, appState.pauseMix);
       gl.uniform1f(uniforms.uCooldownMix, appState.cooldownMix);
       gl.uniform1f(uniforms.uDark, (appState.dark || (document.body && document.body.dataset && document.body.dataset.cindyEdition === 'v45')) ? 1.0 : 0.0);
@@ -824,6 +945,9 @@
           appState.status = 'running';
           appState.progress = 0;
           appState.nearFinish = false;
+          appState.daysInactive = 0;
+          spring.tvitality = 1.0;
+          syncOrbVitalityDom(1.0);
           idleWaveTimer = 1.65;
           spring.vsx -= 1.5;
           spring.vsy -= 1.5;
@@ -893,6 +1017,11 @@
           appState.status = 'idle';
           appState.progress = 0;
           appState.nearFinish = false;
+          appState.daysInactive = 0;
+          appState.hasHistory = true;
+          spring.tvitality = 1.0;
+          spring.vitality = Math.max(spring.vitality, 0.85);
+          syncOrbVitalityDom(1.0);
           spring.glow = 0.90;
           if (useWebgl) {
             pushWave(oc.x, oc.y, 1.45, 0.85, cardW * 1.25, 0);
@@ -901,6 +1030,11 @@
         }
         case 'pb': {
           appState.status = 'idle';
+          appState.daysInactive = 0;
+          appState.hasHistory = true;
+          spring.tvitality = 1.0;
+          spring.vitality = Math.max(spring.vitality, 0.90);
+          syncOrbVitalityDom(1.0);
           spring.vy -= 115;
           spring.vz += 2.5;
           spring.disp = 1.0;
@@ -978,6 +1112,43 @@
           appState.voiceListening = Boolean(data.active);
           break;
         }
+        case 'heartRateChanged': {
+          var nextBpm = Number(data.bpm);
+          if (typeof data.enabled === 'boolean') hrState.enabled = data.enabled;
+          if (Number.isFinite(nextBpm) && nextBpm > 0) {
+            hrState.bpm = nextBpm;
+            hrState.active = Boolean(hrState.enabled);
+          } else {
+            hrState.bpm = 0;
+            hrState.active = false;
+          }
+          break;
+        }
+        case 'heartRateLost': {
+          hrState.bpm = 0;
+          hrState.active = false;
+          hrState.pulseEnv = 0;
+          break;
+        }
+        case 'heartRateToggle': {
+          hrState.enabled = Boolean(data.enabled);
+          if (!hrState.enabled) {
+            hrState.active = false;
+            hrState.pulseEnv = 0;
+          } else if (hrState.bpm > 0) {
+            hrState.active = true;
+          }
+          break;
+        }
+        case 'vitalitySync': {
+          if (typeof data.hasHistory === 'boolean') appState.hasHistory = data.hasHistory;
+          if (data.daysInactive === null || typeof data.daysInactive === 'number') appState.daysInactive = data.daysInactive;
+          var nextVit = computeVitalityFromGap(appState.daysInactive, appState.hasHistory);
+          spring.tvitality = nextVit;
+          if (data.immediate) spring.vitality = nextVit;
+          syncOrbVitalityDom(nextVit);
+          break;
+        }
         case 'syncState': {
           if (data.status) appState.status = data.status;
           if (typeof data.progress === 'number') appState.progress = clamp(data.progress, 0, 1);
@@ -985,6 +1156,13 @@
           if (typeof data.voiceListening === 'boolean') appState.voiceListening = data.voiceListening;
           if (typeof data.modalOpen === 'boolean') appState.modalOpen = data.modalOpen;
           if (typeof data.workoutVisible === 'boolean') appState.workoutVisible = data.workoutVisible;
+          if (typeof data.hasHistory === 'boolean') appState.hasHistory = data.hasHistory;
+          if (data.daysInactive === null || typeof data.daysInactive === 'number') {
+            appState.daysInactive = data.daysInactive;
+            var sv = computeVitalityFromGap(appState.daysInactive, appState.hasHistory);
+            spring.tvitality = sv;
+            syncOrbVitalityDom(sv);
+          }
           var bm = getBodyMode();
           appState.themeName = data.themeName || bm.theme;
           appState.dark = typeof data.dark === 'boolean' ? data.dark : bm.dark;
@@ -1071,6 +1249,10 @@
       curColor.coreA = pal.coreA.slice();
       curColor.coreB = pal.coreB.slice();
       curColor.rim = pal.rim.slice();
+      var initVit = computeVitalityFromGap(appState.daysInactive, appState.hasHistory);
+      spring.tvitality = initVit;
+      spring.vitality = initVit;
+      syncOrbVitalityDom(initVit);
 
       measureLayout();
       if (canvas && canvas.addEventListener) {
@@ -1132,7 +1314,11 @@
           rafRunning: Boolean(rafId),
           status: appState.status,
           themeName: appState.themeName,
-          wake: spring.wake
+          wake: spring.wake,
+          vitality: spring.tvitality,
+          daysInactive: appState.daysInactive,
+          hrActive: hrState.active,
+          hrBpm: hrState.bpm
         };
       }
     };

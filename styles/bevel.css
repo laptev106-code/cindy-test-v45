@@ -1974,3 +1974,537 @@ html body[data-performance-mode="sport"] :is(.control.secondary, .top-icon, .ste
     font-size: 12px !important;
   }
 }
+
+/* ==========================================================================
+   14. V4.5 Hybrid — Pulse HR Badge, Orb Vitality Fallback, Athletic Progress
+   ========================================================================== */
+
+/* Compact live BPM badge directly below #cindyOrb inside chamber */
+html body #practiceCard .cindy-hr-badge {
+  position: absolute;
+  top: calc(14px + 68px + 11px);
+  right: 16px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  min-width: 54px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+html body #practiceCard .cindy-hr-badge svg {
+  color: #fb7185;
+  flex-shrink: 0;
+}
+html body #practiceCard .cindy-hr-badge.hidden {
+  display: none !important;
+}
+
+/* Tier 2 CSS Orb vitality fallback (no WebGL / sport mode) */
+html body #cindyOrb[data-orb-vitality-state="calm"] .cindy-orb-core {
+  filter: saturate(0.88);
+}
+html body #cindyOrb[data-orb-vitality-state="tired"] .cindy-orb-core {
+  transform: translate3d(0, 3px, 0) scale(1.03, 0.96);
+  filter: saturate(0.68) brightness(0.94);
+}
+html body #cindyOrb[data-orb-vitality-state="dormant"] .cindy-orb-core {
+  transform: translate3d(0, 7px, 0) scale(1.06, 0.92);
+  filter: saturate(0.36) brightness(0.86);
+}
+
+/* Profile → Devices (Pulse BLE) card */
+html body .hr-device-card .hr-compat-note {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bv-well);
+  color: var(--bv-ink-2);
+  font-size: 12.5px;
+  line-height: 1.42;
+}
+html body .hr-device-card .hr-device-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+html body .hr-device-card .hr-device-actions .control {
+  min-height: 44px;
+  width: 100%;
+}
+html body .hr-device-card .hr-orb-toggle {
+  padding-top: 8px;
+  border-top: 1px solid var(--bv-line);
+}
+html body #hrStatusBadge {
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bv-well);
+  color: var(--bv-ink-2);
+}
+html body #hrStatusBadge[data-hr-state="LIVE"] {
+  background: color-mix(in srgb, #10b981 18%, var(--bv-surface));
+  color: #047857;
+}
+html body.dark #hrStatusBadge[data-hr-state="LIVE"] {
+  color: #6ee7b7;
+}
+
+/* Progress: Athletic Level, Fatigue Insight, Next Milestone, Muscle Balance, Personal Records */
+html body #progressAnalytics .progress-tier-card,
+html body #progressAnalytics .progress-muscle-card,
+html body #progressAnalytics .progress-records-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+html body #progressAnalytics .progress-tier-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+html body #progressAnalytics .progress-tier-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+html body #progressAnalytics .progress-tier-title b {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--bv-ink);
+  letter-spacing: -0.02em;
+}
+html body #progressAnalytics .progress-tier-pill {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--bv-well);
+  color: var(--bv-ink);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+html body #progressAnalytics :is(.progress-tier-rail, .progress-milestone-rail, .progress-muscle-rail) {
+  position: relative;
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bv-well-strong);
+  overflow: hidden;
+}
+html body #progressAnalytics :is(.progress-tier-rail, .progress-milestone-rail, .progress-muscle-rail) > i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--bv-accent);
+  transform-origin: left center;
+  transition: transform 280ms var(--bv-ease);
+}
+html body #progressAnalytics .progress-tier-meta {
+  font-size: 12.5px;
+  color: var(--bv-ink-2);
+  line-height: 1.4;
+}
+html body #progressAnalytics .progress-pacing-box {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bv-well);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+html body #progressAnalytics .progress-pacing-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+html body #progressAnalytics .progress-pacing-head span {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--bv-ink-2);
+}
+html body #progressAnalytics .progress-pacing-head strong {
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--bv-ink);
+}
+html body #progressAnalytics .progress-pacing-box.is-warn .progress-pacing-head strong {
+  color: var(--bv-danger);
+}
+html body #progressAnalytics .progress-pacing-box.is-good .progress-pacing-head strong {
+  color: #047857;
+}
+html body.dark #progressAnalytics .progress-pacing-box.is-good .progress-pacing-head strong {
+  color: #6ee7b7;
+}
+html body #progressAnalytics .progress-pacing-box small {
+  font-size: 12px;
+  color: var(--bv-ink-2);
+  line-height: 1.38;
+}
+html body #progressAnalytics .progress-milestone-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--bv-line);
+}
+html body #progressAnalytics .progress-milestone-preview > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--bv-ink-2);
+}
+html body #progressAnalytics .progress-milestone-preview strong {
+  color: var(--bv-ink);
+  font-variant-numeric: tabular-nums;
+}
+html body #progressAnalytics .progress-milestone-rail {
+  height: 5px;
+}
+html body #progressAnalytics .progress-muscle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+html body #progressAnalytics .progress-muscle-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+html body #progressAnalytics .progress-muscle-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+html body #progressAnalytics .progress-muscle-top b {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bv-ink);
+}
+html body #progressAnalytics .progress-muscle-top small {
+  font-size: 11.5px;
+  color: var(--bv-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+html body #progressAnalytics .progress-muscle-row.is-due .progress-muscle-rail > i {
+  background: color-mix(in srgb, var(--bv-ink-2) 45%, transparent);
+}
+html body #progressAnalytics .progress-muscle-tip {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--bv-ink-2);
+  line-height: 1.4;
+}
+html body #progressAnalytics .progress-records-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+html body #progressAnalytics .progress-record-tile {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--bv-well);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+html body #progressAnalytics .progress-record-tile span {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--bv-ink-2);
+  overflow-wrap: break-word;
+}
+html body #progressAnalytics .progress-record-tile b {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--bv-ink);
+  font-variant-numeric: tabular-nums;
+}
+html body #progressAnalytics .progress-records-note {
+  font-size: 11px;
+  color: var(--bv-ink-2);
+  line-height: 1.35;
+}
+@media (max-width: 350px) {
+  html body #practiceCard .cindy-hr-badge {
+    top: calc(10px + 58px + 4px);
+    right: 12px;
+    font-size: 11px;
+    min-height: 24px;
+    padding: 2px 7px;
+  }
+}
+
+/* ==========================================================================
+   15. V4.5 Compact Cockpit, 5-Wall 3D Fallback, Current Lap Badge & Lower Feed
+   ========================================================================== */
+html body[data-cindy-edition="v45"] #workout .workout-workarea #practiceCard.practice-card {
+  padding: 15px 18px 14px !important;
+}
+html body[data-cindy-edition="v45"] #practiceCard .practice-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  padding-right: 68px !important;
+  min-height: 22px !important;
+}
+html body[data-cindy-edition="v45"] #practiceCard .current-lap-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(247, 250, 253, 0.94);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+html body[data-cindy-edition="v45"] #practiceCard .current-lap-badge.hidden {
+  display: none !important;
+}
+html body[data-cindy-edition="v45"] #practiceCard .timer-block {
+  margin-top: 2px !important;
+  margin-bottom: 0 !important;
+}
+html body[data-cindy-edition="v45"] #practiceCard #exerciseTotals {
+  margin-top: 10px !important;
+  gap: 8px !important;
+}
+html body[data-cindy-edition="v45"] #workout #practiceCard #exerciseTotals .exercise-total,
+html body[data-cindy-edition="v45"][data-color-theme] #workout #practiceCard #exerciseTotals .exercise-total {
+  min-height: 52px !important;
+  padding: 7px 6px !important;
+  gap: 2px !important;
+}
+html body[data-cindy-edition="v45"] #workout #practiceCard #exerciseTotals .exercise-total b {
+  font-size: 19px !important;
+  line-height: 1.08 !important;
+}
+html body[data-cindy-edition="v45"] #workout #practiceCard #exerciseTotals .exercise-total span {
+  font-size: 10.5px !important;
+  line-height: 1.15 !important;
+}
+html body[data-cindy-edition="v45"] #practiceCard .pace-wrap {
+  margin-top: 10px !important;
+}
+html body[data-cindy-edition="v45"][data-color-theme]:is(.dark, :not(.dark)) #workout .workout-workarea .action-deck:not(.is-session-active) #primaryAction.primary:not(#__tact1__):not(#__tact2__),
+html body[data-cindy-edition="v45"]:is(.dark, :not(.dark)):not([data-color-theme]) #workout .workout-workarea .action-deck:not(.is-session-active) #primaryAction.primary:not(#__tact1__):not(#__tact2__) {
+  min-height: 74px !important;
+  padding: 12px 18px !important;
+}
+
+/* Static 5-wall recessed perspective room fallback when WebGL is disabled or sport mode is active */
+html body[data-cindy-edition="v45"][data-performance-mode="sport"] #practiceCard .cindy-room-vignette,
+html body[data-cindy-edition="v45"][data-orb-enabled="off"] #practiceCard .cindy-room-vignette {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0%, transparent 15%, transparent 85%, rgba(255, 255, 255, 0.06) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.24) 0%, transparent 12%, transparent 88%, rgba(0, 0, 0, 0.20) 100%),
+    radial-gradient(64% 62% at 83% 22%, var(--bv-hero-chamber-glow2) 0%, transparent 64%),
+    radial-gradient(116% 96% at 50% 46%, transparent 46%, rgba(0, 0, 0, 0.44) 100%) !important;
+}
+html body[data-cindy-edition="v45"][data-performance-mode="sport"] #practiceCard .cindy-room-vignette::after,
+html body[data-cindy-edition="v45"][data-orb-enabled="off"] #practiceCard .cindy-room-vignette::after {
+  content: "";
+  position: absolute;
+  inset: 14% 11.5%;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.36);
+  pointer-events: none;
+}
+
+/* Soft edge fade on .workout-lower-scroll so scrolling cards dissolve smoothly */
+html body[data-cindy-edition="v45"] #workout .workout-lower-scroll {
+  padding-top: 6px !important;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14px, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 14px, #000 calc(100% - 18px), transparent 100%);
+}
+
+/* Active workout: inline last 3 completed laps with live delta */
+html body #workout .workout-live-laps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+html body #workout .workout-live-laps.hidden {
+  display: none !important;
+}
+html body #workout .live-lap-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 54px;
+  padding: 7px 6px;
+  border: 1px solid var(--bv-line);
+  border-radius: 14px;
+  background: var(--bv-surface);
+  color: var(--bv-ink);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--bv-shadow-card);
+}
+html body #workout .live-lap-chip__num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--bv-ink-2);
+}
+html body #workout .live-lap-chip__dur {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+html body #workout .live-lap-chip__delta {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--bv-ink-2);
+}
+html body #workout .live-lap-chip__delta.is-fast {
+  color: #047857;
+}
+html body.dark #workout .live-lap-chip__delta.is-fast {
+  color: #6ee7b7;
+}
+html body #workout .live-lap-chip__delta.is-slow {
+  color: var(--bv-danger);
+}
+
+/* Idle workout: compact 7-day dot strip + recent workouts feed */
+html body #workout .workout-recent-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--bv-surface);
+  border: 1px solid var(--bv-line);
+  box-shadow: var(--bv-shadow-card);
+}
+html body #workout .workout-recent-feed.hidden {
+  display: none !important;
+}
+html body #workout .recent-feed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+html body #workout .recent-7d-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+html body #workout .recent-7d-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bv-well-strong);
+  display: block;
+}
+html body #workout .recent-7d-dot.is-done {
+  background: var(--bv-accent);
+}
+html body #workout .recent-7d-dot.is-today:not(.is-done) {
+  box-shadow: inset 0 0 0 1.5px var(--bv-ink-2);
+}
+html body #workout .recent-7d-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--bv-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+html body #workout .recent-feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+html body #workout .recent-feed-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--bv-well);
+  color: var(--bv-ink);
+  cursor: pointer;
+  text-align: left;
+}
+html body #workout .recent-feed-left,
+html body #workout .recent-feed-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+html body #workout .recent-feed-left small,
+html body #workout .recent-feed-right small {
+  font-size: 12px;
+  color: var(--bv-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+html body #workout .recent-feed-left b {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+html body #workout .recent-feed-delta {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--bv-surface);
+  color: var(--bv-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+html body #workout .recent-feed-delta.is-pb {
+  background: color-mix(in srgb, var(--bv-accent) 16%, var(--bv-surface));
+  color: var(--bv-accent);
+}
+html body #workout .recent-feed-delta.is-up {
+  color: #047857;
+}
+html body.dark #workout .recent-feed-delta.is-up {
+  color: #6ee7b7;
+}
+html body #workout .recent-feed-delta.is-down {
+  color: var(--bv-danger);
+}

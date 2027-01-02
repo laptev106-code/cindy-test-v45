@@ -123,18 +123,204 @@
     return rounds / (duration / 60);
   }
 
+  const ARGON_SPEC_PARAMS = Object.freeze({
+    WEIGHT_REF_KG: 75,
+    WEIGHT_MIN_KG: 50,
+    AGE_DAMPER_START: 35,
+    AGE_DAMPER_RATE: 0.008,
+    AGE_DAMPER_MIN: 0.70,
+    STIMULUS_LAMBDA: 0.23,
+    CORE_RATIO_MIN: 0.15,
+    CORE_IDLE_DAYS: 5,
+    WEIGHT_ALPHA: Object.freeze({ pull: 1.15, push: 0.65, squat: 0.20, abs: 0.25, dip: 0.85, burpee: 0.55 }),
+    BASE_DIFFICULTY: Object.freeze({ pull: 70, push: 60, squat: 45, abs: 35, dip: 85, burpee: 80 }),
+    BASE_REPS: Object.freeze({ pull: 5, push: 10, squat: 15, abs: 15, dip: 8, burpee: 5 }),
+    REP_BOUNDS: Object.freeze({ pull: [2, 8], push: [4, 15], squat: [8, 20], abs: [8, 25], dip: [3, 15], burpee: [3, 15] }),
+  });
+
+  function clampArgon(val, min, max) {
+    return val < min ? min : val > max ? max : val;
+  }
+
+  function meanArgon(values) {
+    if (!Array.isArray(values) || !values.length) return null;
+    let sum = 0;
+    for (let i = 0; i < values.length; i += 1) sum += values[i];
+    return sum / values.length;
+  }
+
+  function computeArgonBiometrics(profile) {
+    const p = profile && typeof profile === 'object' ? profile : {};
+    const weightRaw = num(p.weightKg, null);
+    const weightKg = weightRaw != null && weightRaw >= 25 && weightRaw <= 350 ? weightRaw : null;
+    const ageRaw = num(p.age, null);
+    const age = ageRaw != null && ageRaw >= 13 && ageRaw <= 100 ? ageRaw : null;
+    const heightRaw = num(p.heightCm, null);
+    const heightCm = heightRaw != null && heightRaw >= 80 && heightRaw <= 250 ? heightRaw : null;
+    const kAge = age != null && age > ARGON_SPEC_PARAMS.AGE_DAMPER_START
+      ? Math.max(ARGON_SPEC_PARAMS.AGE_DAMPER_MIN, 1 - ARGON_SPEC_PARAMS.AGE_DAMPER_RATE * (age - ARGON_SPEC_PARAMS.AGE_DAMPER_START))
+      : 1.0;
+
+    function weightFactor(exerciseId) {
+      if (weightKg == null) return 1.0;
+      const alpha = ARGON_SPEC_PARAMS.WEIGHT_ALPHA[exerciseId] ?? 0.5;
+      return Math.pow(ARGON_SPEC_PARAMS.WEIGHT_REF_KG / Math.max(weightKg, ARGON_SPEC_PARAMS.WEIGHT_MIN_KG), alpha);
+    }
+
+    function leverageFactor(exerciseId) {
+      if (heightCm == null || (exerciseId !== 'push' && exerciseId !== 'squat')) return 1.0;
+      if (heightCm > 185) return Math.max(0.80, 1.0 - (heightCm - 185) * 0.008);
+      if (heightCm < 165 && heightCm > 120) return Math.min(1.15, 1.0 + (165 - heightCm) * 0.006);
+      return 1.0;
+    }
+
+    function slotPower(exerciseId, pacePerMin, decayFactor = 1.0) {
+      const cBase = ARGON_SPEC_PARAMS.BASE_DIFFICULTY[exerciseId] || 50;
+      const pVal = clampArgon(num(pacePerMin, 0.75), 0.1, 1.3);
+      const dVal = clampArgon(num(decayFactor, 1.0), 0.5, 1.05);
+      return cBase * (0.4 + 0.6 * pVal) * dVal * weightFactor(exerciseId) * kAge;
+    }
+
+    return {
+      weightKg,
+      age,
+      heightCm,
+      kAge: Math.round(kAge * 1000) / 1000,
+      weightFactor,
+      leverageFactor,
+      slotPower,
+    };
+  }
+
+  function computeArgonFatigueMetrics(rawLaps) {
+    const durations = arr(rawLaps)
+      .map(x => (typeof x === 'number' ? x : num(x && x.duration, null)))
+      .filter(v => v != null && Number.isFinite(v) && v > 0);
+    if (durations.length < 3) {
+      return { valid: false, lapCount: durations.length, fatigueIndex: null, decayFactor: null, spikeIndex: null, wallRound: null, monotonicity: null, averageSeconds: null, fastLapSeconds: null, slowLapSeconds: null, state: 'UNKNOWN' };
+    }
+    const work = durations.length >= 4 ? durations.slice(1) : durations.slice();
+    const seg = Math.max(1, Math.floor(work.length * 0.30));
+    const firstMean = meanArgon(work.slice(0, seg));
+    const lastMean = meanArgon(work.slice(-seg));
+    const avgLap = meanArgon(work);
+    if (!(firstMean > 0) || !(lastMean > 0) || !(avgLap > 0)) {
+      return { valid: false, lapCount: durations.length, fatigueIndex: null, decayFactor: null, spikeIndex: null, wallRound: null, monotonicity: null, averageSeconds: null, fastLapSeconds: null, slowLapSeconds: null, state: 'UNKNOWN' };
+    }
+    const fi = lastMean / firstMean;
+    const decayFactor = clampArgon(firstMean / lastMean, 0.5, 1.05);
+    const startIdx = Math.max(1, Math.floor(durations.length / 2));
+    let maxSi = 1.0;
+    let wallRound = null;
+    let fastLap = null;
+    let slowLap = null;
+    for (let k = startIdx; k < durations.length; k += 1) {
+      const prev = durations[k - 1];
+      const curr = durations[k];
+      if (prev > 0) {
+        const ratio = curr / prev;
+        if (ratio > maxSi) {
+          maxSi = ratio;
+          wallRound = k + 1;
+          fastLap = prev;
+          slowLap = curr;
+        }
+      }
+    }
+    let slowdowns = 0;
+    for (let k = 1; k < durations.length; k += 1) {
+      if (durations[k] > durations[k - 1]) slowdowns += 1;
+    }
+    const monotonicity = slowdowns / Math.max(1, durations.length - 1);
+    let state = 'OPTIMAL_WORK';
+    if (fi > 1.40 || maxSi >= 1.45) state = 'MUSCULAR_WALL';
+    else if (fi > 1.30) state = 'METABOLIC_DRIFT';
+    else if (fi < 1.05 && avgLap < 45) state = 'UNDERLOAD';
+    return {
+      valid: true,
+      lapCount: durations.length,
+      fatigueIndex: Math.round(fi * 1000) / 1000,
+      decayFactor: Math.round(decayFactor * 1000) / 1000,
+      spikeIndex: Math.round(maxSi * 1000) / 1000,
+      wallRound,
+      monotonicity: Math.round(monotonicity * 1000) / 1000,
+      averageSeconds: Math.round(avgLap * 10) / 10,
+      fastLapSeconds: fastLap != null ? Math.round(fastLap * 10) / 10 : null,
+      slowLapSeconds: slowLap != null ? Math.round(slowLap * 10) / 10 : null,
+      state,
+    };
+  }
+
+  function computeArgonMuscleStimulus(historyRecords, matrix, nowIso, timezone = 'UTC') {
+    const stimulus = { pull: 0, push: 0, squat: 0, abs: 0, dip: 0, burpee: 0 };
+    const lastSeenDays = { pull: null, push: null, squat: null, abs: null, dip: null, burpee: null };
+    const list = arr(historyRecords).filter(r => r && r.valid !== false);
+    const refNow = nowIso || (list.length ? list[list.length - 1].effectiveTimestamp || list[list.length - 1].completedAt : null);
+    for (const rec of list) {
+      const rounds = Math.max(0, num(rec.performanceMetrics && rec.performanceMetrics.completedRounds, num(rec.actualExecution && rec.actualExecution.rounds, num(rec.rounds, 0))));
+      if (!(rounds > 0)) continue;
+      const ts = str(rec.effectiveTimestamp, str(rec.completedAt, ''));
+      const rawGap = refNow && ts ? dayDifference(refNow, ts, timezone) : 0;
+      if (rawGap != null && rawGap < 0) continue;
+      const deltaDays = rawGap != null ? rawGap : 0;
+      const decay = Math.exp(-ARGON_SPEC_PARAMS.STIMULUS_LAMBDA * deltaDays);
+      const comp = normalizeComposition(rec.actualExecution && Array.isArray(rec.actualExecution.composition) && rec.actualExecution.composition.length ? rec.actualExecution.composition : rec.composition);
+      if (comp.length) {
+        for (const slot of comp) {
+          const id = slot.exerciseId;
+          if (!Object.prototype.hasOwnProperty.call(stimulus, id)) continue;
+          const vMeta = matrixVariant(matrix, slot.variantId);
+          const diff = num(vMeta && vMeta.difficulty, ARGON_SPEC_PARAMS.BASE_DIFFICULTY[id] || 50);
+          const reps = rounds * Math.max(0, num(slot.count, 0));
+          stimulus[id] += reps * (diff / 50) * decay;
+          if (lastSeenDays[id] === null || deltaDays < lastSeenDays[id]) lastSeenDays[id] = deltaDays;
+          // Push dips & hanging abs contribute secondary stimulus per Argon spec.
+          if (slot.variantId === 'push_parallel_bar_dip') {
+            stimulus.dip += reps * (diff / 50) * decay * 0.45;
+            if (lastSeenDays.dip === null || deltaDays < lastSeenDays.dip) lastSeenDays.dip = deltaDays;
+          } else if (slot.variantId && slot.variantId.includes('hanging')) {
+            stimulus.pull += reps * (diff / 50) * decay * 0.25;
+          }
+        }
+      } else {
+        for (const id of ['pull', 'push', 'squat']) {
+          const reps = Math.max(0, num(rec[id], 0));
+          if (reps > 0) {
+            const diff = ARGON_SPEC_PARAMS.BASE_DIFFICULTY[id] || 50;
+            stimulus[id] += reps * (diff / 50) * decay;
+            if (lastSeenDays[id] === null || deltaDays < lastSeenDays[id]) lastSeenDays[id] = deltaDays;
+          }
+        }
+      }
+    }
+    const rounded = {};
+    Object.keys(stimulus).forEach(k => { rounded[k] = Math.round(stimulus[k] * 10) / 10; });
+    const avgBase = (stimulus.pull + stimulus.push + stimulus.squat) / 3;
+    const daysSinceCore = lastSeenDays.abs;
+    const coreDue = avgBase > 0 && (stimulus.abs < ARGON_SPEC_PARAMS.CORE_RATIO_MIN * avgBase || daysSinceCore === null || daysSinceCore >= ARGON_SPEC_PARAMS.CORE_IDLE_DAYS);
+    return {
+      lambda: ARGON_SPEC_PARAMS.STIMULUS_LAMBDA,
+      stimulus: rounded,
+      lastSeenDays,
+      daysSinceCore,
+      avgBaseStimulus: Math.round(avgBase * 10) / 10,
+      coreDue: Boolean(coreDue),
+    };
+  }
+
   function lapProfile(record) {
     const laps = arr(record && record.actualExecution && record.actualExecution.laps).filter(x => Number(x && x.duration) > 0);
-    if (laps.length < 3) return { valid: false, count: laps.length, averageSeconds: null, firstMedianSeconds: null, lastMedianSeconds: null, slowdownRatio: null, pattern: 'UNKNOWN' };
+    const argon = computeArgonFatigueMetrics(laps);
+    if (laps.length < 3) return { valid: false, count: laps.length, averageSeconds: null, firstMedianSeconds: null, lastMedianSeconds: null, slowdownRatio: null, pattern: 'UNKNOWN', argon };
     const durations = laps.map(x => Number(x.duration)).filter(Number.isFinite);
     const segmentSize = Math.max(1, Math.floor(durations.length / 3));
     const first = median(durations.slice(0, segmentSize));
     const last = median(durations.slice(-segmentSize));
     const average = median(durations);
-    if (![first, last, average].every(Number.isFinite) || first <= 0) return { valid: false, count: laps.length, averageSeconds: null, firstMedianSeconds: null, lastMedianSeconds: null, slowdownRatio: null, pattern: 'UNKNOWN' };
+    if (![first, last, average].every(Number.isFinite) || first <= 0) return { valid: false, count: laps.length, averageSeconds: null, firstMedianSeconds: null, lastMedianSeconds: null, slowdownRatio: null, pattern: 'UNKNOWN', argon };
     const ratio = last / first;
     const pattern = ratio >= 1.10 ? 'DECELERATING' : ratio <= 0.90 ? 'ACCELERATING' : 'STABLE';
-    return { valid: true, count: durations.length, averageSeconds: average, firstMedianSeconds: first, lastMedianSeconds: last, slowdownRatio: ratio, pattern };
+    return { valid: true, count: durations.length, averageSeconds: average, firstMedianSeconds: first, lastMedianSeconds: last, slowdownRatio: ratio, pattern, argon };
   }
 
   function resolveMetric(record, contract) {
@@ -635,7 +821,9 @@
     const limiterRecord = [...trend].reverse().find(r => r && (r.limitingAreaSlot || r.limitingExerciseId)) || null;
     const observedLimitingSlot = limiterRecord && limiterRecord.limitingAreaSlot || null;
     const observedLimitingExerciseId = limiterRecord && limiterRecord.limitingExerciseId || null;
-    return { state: direction, values, median: base, recentMedian, direction, pacePattern, paceProfiles, recentRpe, observedLimitingSlot, observedLimitingExerciseId };
+    const latestArgonLap = [...paceProfiles].reverse().find(p => p && p.argon && p.argon.valid);
+    const argonFatigue = latestArgonLap ? latestArgonLap.argon : null;
+    return { state: direction, values, median: base, recentMedian, direction, pacePattern, paceProfiles, argonFatigue, recentRpe, observedLimitingSlot, observedLimitingExerciseId };
   }
 
   function buildReadinessContext(input, views, lastRecord, performanceState = null) {
@@ -1062,7 +1250,12 @@
 
     const plannedMinutes = Math.max(1, Number(baseline.plannedSeconds || (baseline.actualExecution && baseline.actualExecution.durationSeconds) || 600) / 60);
     const roundRate = observedRounds / plannedMinutes;
-    const baselineFatigued = Boolean((performanceState && performanceState.pacePattern === 'DECELERATING') || baseline.subjectiveRpe === 'HARD' || roundRate < 0.40);
+    const bio = computeArgonBiometrics(input.profile);
+    const baselineArgon = baseline.performanceMetrics && baseline.performanceMetrics.lapProfile && baseline.performanceMetrics.lapProfile.argon && baseline.performanceMetrics.lapProfile.argon.valid
+      ? baseline.performanceMetrics.lapProfile.argon
+      : null;
+    const decayFactor = baselineArgon ? baselineArgon.decayFactor : (performanceState && performanceState.pacePattern === 'DECELERATING' ? 0.72 : 0.95);
+    const baselineFatigued = Boolean((performanceState && performanceState.pacePattern === 'DECELERATING') || (baselineArgon && (baselineArgon.state === 'MUSCULAR_WALL' || baselineArgon.state === 'METABOLIC_DRIFT')) || baseline.subjectiveRpe === 'HARD' || roundRate < 0.40);
 
     const composition = normalizeComposition(input.currentWorkout && input.currentWorkout.composition);
     const candidateSlots = composition.filter(item => ['pull', 'push'].includes(item.exerciseId));
@@ -1077,16 +1270,22 @@
       if (!usable.length) { continue; }
 
       const currentDifficulty = Number(currentVariant.difficulty || 0);
+      const targetPower = bio.slotPower(item.exerciseId, roundRate, decayFactor);
+      const jointGuard = Boolean(
+        baselineFatigued ||
+        (item.exerciseId === 'pull' && bio.weightKg != null && bio.weightKg >= 85 && (bio.weightFactor('pull') * bio.kAge) < 0.85) ||
+        (bio.age != null && bio.age >= 40 && decayFactor < 0.82)
+      );
       let pool = usable;
-      if (baselineFatigued) {
+      if (jointGuard) {
         const regressions = usable.filter(v => Number(v.difficulty || 0) < currentDifficulty);
         if (regressions.length) pool = regressions;
       }
-      // Prefer a close or joint-friendly alternative before jumping to harder grips on equal distance.
+      // Project onto Argon continuous power S_i while preferring joint-friendly variants when guarded.
       const target = pool.slice().sort((a, b) => {
         const va = Number(a.difficulty || 0), vb = Number(b.difficulty || 0);
-        if (baselineFatigued && roundRate < 0.25) return va - vb || String(a.id).localeCompare(String(b.id));
-        if (baselineFatigued) return vb - va || String(a.id).localeCompare(String(b.id));
+        if (jointGuard && (roundRate < 0.25 || (baselineArgon && baselineArgon.state === 'MUSCULAR_WALL'))) return va - vb || String(a.id).localeCompare(String(b.id));
+        if (jointGuard) return Math.abs(va - targetPower) - Math.abs(vb - targetPower) || va - vb || String(a.id).localeCompare(String(b.id));
         const da = Math.abs(va - currentDifficulty);
         const db = Math.abs(vb - currentDifficulty);
         const sameA = va === currentDifficulty ? 0 : 1;
@@ -1109,7 +1308,15 @@
         structuralFit: 'NEUTRAL',
         exposureFit: 'NEUTRAL',
         requiresProgressionGate: false,
-        reason: 'starter_personalization_from_test'
+        reason: 'starter_personalization_from_test',
+        argonContext: {
+          pacePerMin: Math.round(roundRate * 100) / 100,
+          decayFactor: Math.round(decayFactor * 1000) / 1000,
+          kAge: bio.kAge,
+          kMass: Math.round(bio.weightFactor(item.exerciseId) * 1000) / 1000,
+          targetPower: Math.round(targetPower * 10) / 10,
+          jointGuard,
+        }
       };
     }
     return null;
@@ -1128,12 +1335,12 @@
     if (!lastSession) return null;
 
     const profile = input.profile || {};
+    const bio = computeArgonBiometrics(profile);
     const age = Number(profile.age || 0);
-    const weightKg = Number(profile.weightKg || 75);
-    const heightCm = Number(profile.heightCm || 175);
     const equip = activeEquipment(input) || {};
     const hasPullupBar = Boolean(equip.pullupBar === true);
     const hasParallelBars = Boolean(equip.parallelBars);
+    const argonStimulus = computeArgonMuscleStimulus(history, input.exerciseMatrix, input.decisionNow, input.decisionTimezone || 'UTC');
 
     // Current composition slots
     const currentComp = normalizeComposition(input.currentWorkout && input.currentWorkout.composition);
@@ -1167,23 +1374,14 @@
 
     const observedRounds = Number(lastSession.actualExecution && lastSession.actualExecution.rounds || lastSession.rounds || 10);
 
-    const baseAnchorReps = { pull: 5, push: 10, squat: 15, abs: 15, dip: 8, burpee: 5 };
-    const anchorDifficulty = { pull: 70, push: 60, squat: 45, abs: 35, dip: 85, burpee: 80 };
+    const baseAnchorReps = ARGON_SPEC_PARAMS.BASE_REPS;
+    const anchorDifficulty = ARGON_SPEC_PARAMS.BASE_DIFFICULTY;
 
-    // Weight scaling for pull (heavier bodyweight = fewer reps)
-    let pullWeightScale = 1.0;
-    if (weightKg > 80) {
-      pullWeightScale = Math.max(0.60, 1.0 - (weightKg - 80) * 0.012);
-    } else if (weightKg < 65 && weightKg > 40) {
-      pullWeightScale = Math.min(1.25, 1.0 + (65 - weightKg) * 0.008);
-    }
-
-    // Biomechanical leverage scaling for push and squat (tall athletes have longer limbs and larger range of motion)
-    let leverageScale = 1.0;
-    if (heightCm > 185) {
-      leverageScale = Math.max(0.80, 1.0 - (heightCm - 185) * 0.008);
-    } else if (heightCm < 165 && heightCm > 120) {
-      leverageScale = Math.min(1.15, 1.0 + (165 - heightCm) * 0.006);
+    // Argon square-cube bodyweight factor K_M(alpha) + age damper K_Age + height leverage
+    function argonSlotFactor(baseType) {
+      const kMass = clampArgon(bio.weightFactor(baseType), 0.65, 1.25);
+      const kLev = bio.leverageFactor(baseType);
+      return kMass * bio.kAge * kLev;
     }
 
     const newComposition = [];
@@ -1298,7 +1496,7 @@
       const curDiff = Number(curMeta && curMeta.difficulty || cAnchor);
       const currentSlotCount = Math.max(1, Number(slotItem.count || baseAnchorReps[baseType] || 10));
       const baseDefaultCount = baseAnchorReps[baseType] || 10;
-      const baseFactor = baseType === 'pull' ? pullWeightScale : ((baseType === 'push' || baseType === 'squat') ? leverageScale : 1);
+      const baseFactor = argonSlotFactor(baseType);
       const expectedCurOnAnchor = Math.max(1, Math.round(baseDefaultCount * baseFactor * (cAnchor / curDiff)));
       let scaledReps;
       if (currentSlotCount === expectedCurOnAnchor) {
@@ -1316,6 +1514,11 @@
           scaledReps = Math.max(1, Math.round(currentSlotCount * (curDiff / vDiff)));
         }
       }
+      // Argon §3: compensate regular push volume by -30% when dips are also present in the same round.
+      if (baseType === 'push' && nextVariantId !== 'push_parallel_bar_dip' && currentComp.some(s => s && (s.exerciseId === 'dip' || s.variantId === 'push_parallel_bar_dip'))) {
+        scaledReps = Math.max(1, Math.round(scaledReps * 0.70));
+        note = note ? `${note} (-30% объёма под брусья)` : 'Жим: -30% объёма под брусья';
+      }
 
       newComposition.push({
         slotId: slotItem.slotId || `slot-${index + 1}`,
@@ -1328,6 +1531,9 @@
 
       if (note) rotationNotes.push(note);
     });
+    if (currentComp.length === 3 && argonStimulus.coreDue && (!performanceState.argonFatigue || performanceState.argonFatigue.state !== 'MUSCULAR_WALL')) {
+      rotationNotes.push(argonStimulus.daysSinceCore != null ? `Кор без прямой нагрузки ${argonStimulus.daysSinceCore} дн. — можно добавить 4-м слотом в Плане` : 'Кор давно без прямой нагрузки — можно добавить 4-м слотом в Плане');
+    }
 
     const hasDiff = newComposition.some((newItem, idx) => {
       const curItem = currentComp[idx];
@@ -1937,6 +2143,11 @@
           historyContext: views.HistoryContext.map(r => r.id), strictCohort: views.StrictCohort.map(r => r.id), recentStrictWindow: views.RecentStrictWindow.map(r => r.id), trendCohort: views.TrendCohort.map(r => r.id), interventionWindow: views.InterventionWindow && views.InterventionWindow.id || null,
         },
         readinessContext: clone(readinessContext), confidenceProfile: clone(confidenceProfile), goalState: clone(goalState), performanceState: clone(performanceState), releaseManifest: clone(input.releaseManifest), preparedSpecId: spec.specId,
+        argon: {
+          biometrics: { kAge: computeArgonBiometrics(input.profile).kAge, weightKg: computeArgonBiometrics(input.profile).weightKg, age: computeArgonBiometrics(input.profile).age },
+          fatigue: performanceState && performanceState.argonFatigue ? clone(performanceState.argonFatigue) : null,
+          muscleStimulus: computeArgonMuscleStimulus(views.HistoryContext, input.exerciseMatrix, input.decisionNow, input.decisionTimezone || 'UTC'),
+        },
       },
     };
   }
@@ -1988,5 +2199,6 @@
     SPEC_VERSION, CORE_VERSION, MATRIX_VERSION, COMPATIBILITY_VERSION, MEASUREMENT_CONTRACT_VERSION, PARAM,
     canonicalize, canonicalJson, hash, localDateId, dayDifference, defaultMeasurementContract, normalizeProfile, normalizeHistoryRecord,
     strictCompare, buildEvidenceViews, validateReleaseManifest, validateSpec, validateExplanation, derive, responseEnvelopeFor, EXPECTED_BUILD_HASH, EXPECTED_SOURCE_HASH,
+    ARGON_SPEC_PARAMS, computeArgonBiometrics, computeArgonFatigueMetrics, computeArgonMuscleStimulus,
   });
 });
